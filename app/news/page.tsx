@@ -34,6 +34,24 @@ export default function NewsPage() {
               <div>
                 <h2 className="font-serifjp text-xl tracking-[0.08em]">{item.title}</h2>
                 <p className="mt-3 leading-8 text-sumi/65">{item.body}</p>
+                {item.details?.length ? (
+                  <ul className="mt-3 list-disc space-y-2 pl-5 leading-8 text-sumi/65">
+                    {item.details.map((detail) => (
+                      <li key={detail}>
+                        {detail
+                          .split(/(\d{4}年\d{1,2}月\d{1,2}日（[日月火水木金土]）(?: \d{2}:\d{2}（日本時間）)?)/u)
+                          .map((part, index) => (
+                            <span
+                              key={index}
+                              className={index % 2 === 1 ? 'inline-block whitespace-nowrap' : undefined}
+                            >
+                              {part}
+                            </span>
+                          ))}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 {item.links?.length ? (
                   <div className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
                     {item.links.map((link) => (

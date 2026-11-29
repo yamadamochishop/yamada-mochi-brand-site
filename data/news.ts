@@ -1,14 +1,29 @@
-import { sixFlavorGift } from '@/data/catalog';
+import { sixFlavorGift } from './catalog.ts';
+import { winterCampaign } from './winter-campaign.ts';
+import { winterNewsDetails } from '../lib/campaign.ts';
 
 export type NewsItem = {
   id: string;
   date: string;
   title: string;
   body: string;
+  details?: string[];
   links?: { href: string; label: string }[];
 };
 
 export const news: NewsItem[] = [
+  {
+    id: '2026-winter-shipping',
+    // 掲載日は実際の公開日に合わせて更新する（YM-010）
+    date: '2026.11.29',
+    title: '年末年始のご注文・発送について（2026年）',
+    body: '年末年始のネット注文と発送について、次の日程でご案内しました。',
+    details: winterNewsDetails(winterCampaign),
+    links: [
+      { href: '/products#sets', label: '切り餅セットを見る' },
+      { href: '/gift', label: 'ギフトセットを見る' },
+    ],
+  },
   {
     id: '2026-frozen-gift-sales',
     date: '2026.10.17',

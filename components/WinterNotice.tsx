@@ -1,12 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { winterCampaign } from '@/data/winter-campaign';
 import { isCampaignActive, nextBoundary, winterNoticeRows } from '@/lib/campaign';
 
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 
-export function WinterNotice({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+export function WinterNotice({
+  headingLevel = 3,
+  detailHref,
+  spacingClassName,
+}: {
+  headingLevel?: 2 | 3;
+  detailHref?: string;
+  spacingClassName?: string;
+}) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const [now, setNow] = useState<Date | null>(null);
 
@@ -48,7 +57,7 @@ export function WinterNotice({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   return (
     <aside
       aria-label={winterCampaign.heading}
-      className="mb-6 border border-sumi/20 bg-white/50 p-5"
+      className={`${spacingClassName ?? 'mb-6'} border border-sumi/20 bg-white/50 p-5`}
     >
       <Heading className="font-serifjp text-lg text-sumi">{winterCampaign.heading}</Heading>
       <ul className="mt-3 space-y-1">
@@ -70,6 +79,14 @@ export function WinterNotice({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
       <p className="mt-3">年内発送分の受付締切であり、年内の到着を保証するものではありません。</p>
       <p>年末年始は、通常の発送目安と異なります。</p>
       <p>発送再開日は到着日ではありません。</p>
+      {detailHref ? (
+        <Link
+          href={detailHref}
+          className="mt-3 inline-flex min-h-11 items-center text-sm text-green underline underline-offset-8 transition-colors hover:text-sumi focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sumi"
+        >
+          詳しくはお知らせをご覧ください →
+        </Link>
+      ) : null}
     </aside>
   );
 }
