@@ -17,7 +17,7 @@ export const news: NewsItem[] = [
     // 掲載日は実際の公開日に合わせて更新する（YM-010）
     date: '2026.11.29',
     title: '年末年始のご注文・発送について（2026年）',
-    body: '年末年始のネット注文と発送について、次の日程でご案内しました。',
+    body: '年末年始のネット注文と発送について、次のとおりご案内いたします。',
     details: winterNewsDetails(winterCampaign),
     links: [
       { href: '/products#sets', label: '切り餅セットを見る' },

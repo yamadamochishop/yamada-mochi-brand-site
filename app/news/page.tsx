@@ -24,7 +24,11 @@ export default function NewsPage() {
         <SectionHeading eyebrow="NEWS" title="お知らせ" as="h1" />
         <div className="mx-auto mt-16 max-w-3xl divide-y divide-sumi/10 border-y border-sumi/10">
           {news.map((item) => (
-            <article id={item.id} key={item.id} className="grid scroll-mt-28 gap-3 py-7 md:grid-cols-[8rem_1fr]">
+            <article
+              id={item.id}
+              key={item.id}
+              className="grid scroll-mt-28 gap-3 py-7 md:grid-cols-[8rem_1fr]"
+            >
               <time
                 dateTime={item.date.replaceAll('.', '-')}
                 className="text-sm tracking-[0.12em] text-sumi/65"
@@ -39,11 +43,15 @@ export default function NewsPage() {
                     {item.details.map((detail) => (
                       <li key={detail}>
                         {detail
-                          .split(/(\d{4}年\d{1,2}月\d{1,2}日（[日月火水木金土]）(?: \d{2}:\d{2}（日本時間）)?)/u)
+                          .split(
+                            /(\d{4}年\d{1,2}月\d{1,2}日（[日月火水木金土]）|\d{2}:\d{2}（日本時間）)/u,
+                          )
                           .map((part, index) => (
                             <span
                               key={index}
-                              className={index % 2 === 1 ? 'inline-block whitespace-nowrap' : undefined}
+                              className={
+                                index % 2 === 1 ? 'inline-block whitespace-nowrap' : undefined
+                              }
                             >
                               {part}
                             </span>

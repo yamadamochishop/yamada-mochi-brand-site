@@ -105,11 +105,11 @@ export function winterNewsDetails(campaign: WinterCampaign): string[] {
   const frozenDeadline = `${tokyoDate(frozenOrderDeadline)} ${tokyoTimeFormatter.format(new Date(frozenOrderDeadline))}（日本時間）`;
   return [
     campaignTime(ambientOrderDeadline) === campaignTime(frozenOrderDeadline)
-      ? `常温便・冷凍便共通で、年内発送分のご注文受付は${ambientDeadline}まででした。`
-      : `年内発送分のご注文受付は、常温便が${ambientDeadline}、冷凍便が${frozenDeadline}まででした。`,
-    `年内の最終発送日は${tokyoDate(lastShipDate)}でした。`,
-    `年始の発送再開日は${tokyoDate(newYearShipStart)}でした。`,
-    `締切後もネット注文は引き続き受け付け、締切後のご注文は${tokyoDate(newYearShipStart)}以降に順次発送するご案内でした。`,
+      ? `常温便・冷凍便共通で、年内発送分のご注文受付は${ambientDeadline}までです。`
+      : `年内発送分のご注文受付は、常温便が${ambientDeadline}、冷凍便が${frozenDeadline}までです。`,
+    `年内の最終発送日は${tokyoDate(lastShipDate)}です。`,
+    `年始の発送再開日は${tokyoDate(newYearShipStart)}です。`,
+    `締切後もネット注文は引き続き受け付けております。締切後のご注文は${tokyoDate(newYearShipStart)}以降に順次発送いたします。`,
     '年内発送分の締切は年内の到着を保証するものではありません。発送再開日は到着日ではありません。',
     '年末年始は通常の発送目安と異なります。',
   ];

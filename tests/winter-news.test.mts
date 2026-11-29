@@ -7,12 +7,13 @@ import { homeNewsItems, winterShippingNewsId } from '../lib/home-news.ts';
 
 const at = (value: string) => new Date(value);
 
-test('winter news records every confirmed date and condition as stable history', () => {
+test('winter news announces every confirmed date and condition', () => {
+  assert.equal(news[0].body, '年末年始のネット注文と発送について、次のとおりご案内いたします。');
   assert.deepEqual(winterNewsDetails(winterCampaign), [
-    '常温便・冷凍便共通で、年内発送分のご注文受付は2026年12月20日（日） 17:00（日本時間）まででした。',
-    '年内の最終発送日は2026年12月30日（水）でした。',
-    '年始の発送再開日は2027年1月3日（日）でした。',
-    '締切後もネット注文は引き続き受け付け、締切後のご注文は2027年1月3日（日）以降に順次発送するご案内でした。',
+    '常温便・冷凍便共通で、年内発送分のご注文受付は2026年12月20日（日） 17:00（日本時間）までです。',
+    '年内の最終発送日は2026年12月30日（水）です。',
+    '年始の発送再開日は2027年1月3日（日）です。',
+    '締切後もネット注文は引き続き受け付けております。締切後のご注文は2027年1月3日（日）以降に順次発送いたします。',
     '年内発送分の締切は年内の到着を保証するものではありません。発送再開日は到着日ではありません。',
     '年末年始は通常の発送目安と異なります。',
   ]);
