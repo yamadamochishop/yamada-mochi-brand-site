@@ -6,10 +6,12 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { TrackedLink } from '@/components/TrackedLink';
 import { RecipeGuideLinks } from '@/components/recipe/RecipeGuideLinks';
 import { OnlineShopLinks } from '@/components/OnlineShopLinks';
+import { WinterNotice } from '@/components/WinterNotice';
 import { sixFlavorGift, setLineup } from '@/data/catalog';
 import { news } from '@/data/news';
 import { voices } from '@/data/voices';
 import { getRecipeGuides } from '@/lib/recipe-page';
+import { homeNewsItems, winterShippingNewsId } from '@/lib/home-news';
 
 // layoutのtitle templateを通すと「｜山田もち店」が二重になるため、absoluteで指定する。
 export const metadata: Metadata = {
@@ -86,8 +88,13 @@ export default function HomePage() {
               お知らせ一覧を見る →
             </Link>
           </div>
+          <WinterNotice
+            headingLevel={3}
+            detailHref={`/news#${winterShippingNewsId}`}
+            spacingClassName="mt-6"
+          />
           <div className="mt-6 grid gap-3 md:grid-cols-2">
-            {news.slice(0, 2).map((item) => (
+            {homeNewsItems(news).map((item) => (
               <article
                 key={item.id}
                 className="border border-sumi/10 bg-kinari px-5 py-5 transition-colors hover:border-brown/40 md:px-6"
