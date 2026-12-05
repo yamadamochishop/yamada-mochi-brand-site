@@ -525,14 +525,14 @@ test('Recipe Hub: confirmed content is rendered and unverified values stay out',
   const frozenLinks = visibleYakikata.match(/<a\b[^>]*>冷凍便で届くセットを見る<\/a>/gu) ?? [];
   assert.equal(frozenLinks.length, 1);
   const [frozenLink] = frozenLinks;
-  assert.match(frozenLink, /href="\/products#delivery"/);
+  assert.match(frozenLink, /href="\/products#sets"/);
   const frozenSection = visibleYakikata.match(/<div\b[^>]*id="frozen"[^>]*>(.*?)<\/div>/su)?.[1];
   assert.ok(frozenSection);
   assert.ok(frozenSection.endsWith(`${frozenStorageNote}</p>${frozenLink}`));
   // TrackedRecipeLink の計測設定は data 属性ではなくクライアントコンポーネントの props。
   const tracking = yakikataHtml
     .replaceAll('\\"', '"')
-    .match(/"href":"\/products#delivery","tracking":(\{[^}]+\})/)?.[1];
+    .match(/"href":"\/products#sets","tracking":(\{[^}]+\})/)?.[1];
   assert.ok(tracking);
   assert.deepEqual(JSON.parse(tracking), {
     recipeSlug: 'mochi-yakikata',

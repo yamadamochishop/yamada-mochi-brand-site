@@ -103,7 +103,7 @@ export const recipes: RecipeRecord[] = [
         text: frozenCookingNote,
         afterText: frozenStorageNote,
         link: {
-          href: '/products#delivery',
+          href: '/products#sets',
           label: '冷凍便で届くセットを見る',
           linkType: 'products_list',
         },

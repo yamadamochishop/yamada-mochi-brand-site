@@ -45,7 +45,7 @@ test('YM-012: each recipe tracking call sends one event with exact parameters', 
     trackRecipeInternalClick({
       recipeSlug: 'mochi-yakikata',
       linkType: 'products_list',
-      targetPath: '/products#delivery',
+      targetPath: '/products#sets',
       placement: 'variation_frozen',
     });
     assert.deepEqual(events, [
@@ -55,7 +55,7 @@ test('YM-012: each recipe tracking call sends one event with exact parameters', 
         {
           recipe_slug: 'mochi-yakikata',
           link_type: 'products_list',
-          target_path: '/products#delivery',
+          target_path: '/products#sets',
           placement: 'variation_frozen',
         },
       ],

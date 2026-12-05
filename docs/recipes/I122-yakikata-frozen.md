@@ -6,7 +6,7 @@
 
 ## 変更点
 
-「冷凍したお餅の解凍・焼き方」の節に、確定済みの `frozenStorageNote` と「冷凍便で届くセットを見る」リンク（`/products#delivery`）を追加する。リンクは `recipe_internal_click` の `placement=variation_frozen` で計測する。
+「冷凍したお餅の解凍・焼き方」の節に、確定済みの `frozenStorageNote` と「冷凍便で届くセットを見る」リンク（`/products#sets`）を追加する。リンクは `recipe_internal_click` の `placement=variation_frozen` で計測する。
 
 ## 変えないもの
 

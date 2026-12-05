@@ -410,7 +410,7 @@ test('I122: only the frozen variation changes from the pre-I122 recipe and SEO b
   assert.equal(originalFrozen.text, frozenCookingNote);
   assert.equal(afterText, frozenStorageNote);
   assert.deepEqual(link, {
-    href: '/products#delivery',
+    href: '/products#sets',
     label: '冷凍便で届くセットを見る',
     linkType: 'products_list',
   });
