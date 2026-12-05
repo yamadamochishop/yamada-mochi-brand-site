@@ -12,6 +12,7 @@
 | 商品詳細                     | `recipe_to_product_click`（既存）            | `recipe_slug`, `product_slug`, `placement=recipe_brand_note` など                                        | ブランド紹介の商品リンク、既存の冒頭・アレンジ・CTAの商品リンク |
 | 相性のよいお餅               | `recipe_to_product_click`                    | `recipe_slug`, `product_slug`, `placement=recipe_arrangement`                                            | 調味料アレンジ4件の商品リンク                                   |
 | ブランドストーリー・商品一覧 | `recipe_internal_click`                      | `recipe_slug`, `link_type=brand_story / products_list`, `target_path`, `placement=brand_note`            | 磯辺焼きのブランド紹介の文字リンク                              |
+| 冷凍の節から冷凍便の案内     | `recipe_internal_click`                      | `recipe_slug`, `link_type=products_list`, `target_path=/products#sets`, `placement=variation_frozen`     | 焼き方ページの冷凍の節                                          |
 | 外部EC                       | `base_click` / `sales_channel_click`（既存） | 既存の `placement`、商品・チャネル等                                                                     | 商品CTAからBASE・食べチョク・ポケマルへ移るリンク               |
 
 `recipe_view` は既存の閲覧イベントとして残す。`recipe_section_nav` は同一ページ内の移動、`recipe_internal_click` は別ページへの回遊に使う。1つのリンクには1つのクリック計測だけを付け、カードの3つのリンクもそれぞれ単独で発火させる。FAQPage構造化データは追加しない。

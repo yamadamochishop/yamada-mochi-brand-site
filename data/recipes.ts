@@ -1,4 +1,4 @@
-import { frozenCookingNote } from './catalog.ts';
+import { frozenCookingNote, frozenStorageNote } from './catalog.ts';
 import type { RecipeRecord } from '../types/content-model.ts';
 
 /**
@@ -101,6 +101,12 @@ export const recipes: RecipeRecord[] = [
         legacyAnchorIds: ['variation-3'],
         title: '冷凍したお餅の解凍・焼き方',
         text: frozenCookingNote,
+        afterText: frozenStorageNote,
+        link: {
+          href: '/products#sets',
+          label: '冷凍便で届くセットを見る',
+          linkType: 'products_list',
+        },
       },
       {
         title: 'プレーン（白餅）',
