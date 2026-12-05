@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { after, before, test } from 'node:test';
 
+import { frozenStorageNote } from '../data/catalog.ts';
 import {
   APEX_HOST,
   getCanonicalRedirectUrl,
@@ -474,6 +475,7 @@ test('Recipe Hub: confirmed content is rendered and unverified values stay out',
 
   // Independent Reviewで削除したHuman未確定の工程・エピソード・補足が戻らないこと。
   const visible = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, '');
+  assert.doesNotMatch(visible(detailHtml), /冷凍便で届くセットを見る/u);
   assert.doesNotMatch(visible(detailHtml), /山田家でいちばんよく食べている/u);
   assert.doesNotMatch(visible(detailHtml), /基本の目安/u);
   assert.doesNotMatch(visible(detailHtml), /甘さを調整/u);
@@ -509,15 +511,50 @@ test('Recipe Hub: confirmed content is rendered and unverified values stay out',
   });
   assert.equal(yakikata.status, 200);
   const yakikataHtml = await yakikata.text();
-  assert.match(visible(yakikataHtml), /冷凍したお餅の解凍・焼き方/u);
-  assert.match(visible(yakikataHtml), /トースターで焼く（基本）/u);
+  const visibleYakikata = visible(yakikataHtml);
+  assert.match(visibleYakikata, /冷凍したお餅の解凍・焼き方/u);
+  assert.match(visibleYakikata, /トースターで焼く（基本）/u);
   // YM-012: ページ内ナビは名前ベースのIDへ。既存の #variation-N リンクは同じ内容へ飛ぶ別名として残す。
-  assert.match(visible(yakikataHtml), /href="#frozen"/);
-  assert.match(visible(yakikataHtml), /id="frozen"/);
+  assert.match(visibleYakikata, /href="#frozen"/);
+  assert.match(visibleYakikata, /id="frozen"/);
   for (const legacyId of ['variation-1', 'variation-2', 'variation-3']) {
-    assert.match(visible(yakikataHtml), new RegExp(`id="${legacyId}"`));
+    assert.match(visibleYakikata, new RegExp(`id="${legacyId}"`));
   }
-  assert.equal((visible(yakikataHtml).match(/<h1\b/g) ?? []).length, 1);
+  assert.equal((visibleYakikata.match(/<h1\b/g) ?? []).length, 1);
+
+  const frozenLinks = visibleYakikata.match(/<a\b[^>]*>冷凍便で届くセットを見る<\/a>/gu) ?? [];
+  assert.equal(frozenLinks.length, 1);
+  const [frozenLink] = frozenLinks;
+  assert.match(frozenLink, /href="\/products#delivery"/);
+  const frozenSection = visibleYakikata.match(/<div\b[^>]*id="frozen"[^>]*>(.*?)<\/div>/su)?.[1];
+  assert.ok(frozenSection);
+  assert.ok(frozenSection.endsWith(`${frozenStorageNote}</p>${frozenLink}`));
+  // TrackedRecipeLink の計測設定は data 属性ではなくクライアントコンポーネントの props。
+  const tracking = yakikataHtml
+    .replaceAll('\\"', '"')
+    .match(/"href":"\/products#delivery","tracking":(\{[^}]+\})/)?.[1];
+  assert.ok(tracking);
+  assert.deepEqual(JSON.parse(tracking), {
+    recipeSlug: 'mochi-yakikata',
+    linkType: 'products_list',
+    placement: 'variation_frozen',
+  });
+
+  const baseline = JSON.parse(
+    await readFile(new URL('./fixtures/i122-yakikata-baseline.json', import.meta.url), 'utf8'),
+  );
+  assert.match(visibleYakikata, /<h1\b[^>]*>お餅のおいしい焼き方<\/h1>/u);
+  assert.ok(yakikataHtml.includes(`<title>${baseline.seo.title}｜山田もち店</title>`));
+  assert.ok(
+    yakikataHtml.includes(`<meta name="description" content="${baseline.seo.description}"/>`),
+  );
+  const yakikataJsonLd = [
+    ...yakikataHtml.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
+  ].map((match) => JSON.parse(match[1]));
+  assert.deepEqual(
+    yakikataJsonLd.find((entry) => entry['@type'] === 'Recipe'),
+    baseline.recipeJsonLd,
+  );
 
   const zenzai = await fetch(`${localOrigin}/recipes/yomogi-mochi-zenzai`, {
     headers: productionHeaders(),

@@ -561,6 +561,19 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
                     {variation.afterText ? (
                       <p className="mt-4 text-sm leading-7 text-sumi/65">{variation.afterText}</p>
                     ) : null}
+                    {variation.link && variation.anchorId ? (
+                      <TrackedRecipeLink
+                        href={variation.link.href}
+                        tracking={{
+                          recipeSlug: recipe.slug,
+                          linkType: variation.link.linkType,
+                          placement: `variation_${variation.anchorId}`,
+                        }}
+                        className={`mt-4 inline-flex min-h-11 items-center ${productLinkClass}`}
+                      >
+                        {variation.link.label}
+                      </TrackedRecipeLink>
+                    ) : null}
                   </div>
                 ))}
               </div>

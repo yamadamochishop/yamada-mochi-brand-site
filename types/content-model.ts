@@ -1,3 +1,5 @@
+import type { RecipeInternalLinkType } from '../lib/analytics.ts';
+
 export type Currency = 'JPY';
 
 export type Money = {
@@ -250,6 +252,8 @@ export type RecipeVariation = {
   legacyAnchorIds?: string[];
   steps?: string[];
   afterText?: string;
+  /** 節の末尾に置く内部リンク。 `recipe_internal_click` で計測する。 */
+  link?: { href: string; label: string; linkType: RecipeInternalLinkType };
   /**
    * 別の商品で楽しむアレンジの場合、その商品のID。
    * 商品ページへの内部リンクに使うだけで、`relatedProductIds` には加えない
