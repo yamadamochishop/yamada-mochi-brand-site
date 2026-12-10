@@ -1088,8 +1088,9 @@ test('YM-010 WP-1: home and gift link to the matching set variants', async (cont
     await (await fetch(`${localOrigin}/gift`, { headers: productionHeaders() })).text(),
   );
   assert.match(home, /href="\/products#set-6"[^>]*>常温便・冷凍便を選ぶ<\/a>/);
-  // 既存の「商品を見る」の文言を変えただけで、同じ行き先のリンクを増やしていない。
-  assert.equal((home.match(/href="\/products#set-6"/g) ?? []).length, 1);
+  // ヒーローとお知らせ下の商品紹介から、同じ6袋セットを選べる。
+  assert.match(home, /href="\/products#set-6"[^>]*>食べ比べセットを見る<\/a>/);
+  assert.equal((home.match(/href="\/products#set-6"/g) ?? []).length, 2);
   assert.doesNotMatch(home, /href="\/products#set-6"[^>]*>商品を見る<\/a>/);
   assert.match(gift, /href="#6-frozen-gift"[^>]*>冷凍便の贈りもの用を見る<\/a>/);
   assert.match(gift, /id="6-frozen-gift"/);

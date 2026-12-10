@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { HeroVideo } from '@/components/HeroVideo';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TrackedLink } from '@/components/TrackedLink';
 import { RecipeGuideLinks } from '@/components/recipe/RecipeGuideLinks';
@@ -29,42 +28,34 @@ export default function HomePage() {
 
   return (
     <main className="ym-page">
-      <section className="relative min-h-[78vh] overflow-hidden bg-green text-base md:min-h-[88vh]">
-        <div className="absolute inset-0">
-          <HeroVideo />
-          {/* スマホでは本文が画面幅いっぱいに重なるため、全体を少し沈めて読みやすくする。 */}
-          <div className="absolute inset-0 bg-green/50 md:bg-transparent" />
-          {/* 動画の明るいカット（打ち粉の台、餅つき機）でも、本文とボタンの文字が
-              コントラスト比4.5:1を下回らない濃さにしている。 */}
-          <div className="absolute inset-0 bg-gradient-to-r from-green/80 via-green/55 to-green/30 md:from-green/85 md:via-green/65 md:to-green/10" />
-        </div>
-        <div className="relative mx-auto flex min-h-[78vh] max-w-7xl items-center px-5 py-24 md:min-h-[88vh] md:px-8">
-          <div className="max-w-3xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.42)]">
-            <p className="mb-7 text-xs font-semibold tracking-brand text-base/80">
-              FROM HIDA TAKAYAMA
-            </p>
-            <h1 className="font-serifjp text-4xl tracking-[0.14em] sm:text-5xl md:text-7xl">
-              思い出に残る
-              <br />
-              お餅を。
+      <section className="bg-green text-base">
+        <div className="mx-auto grid max-w-7xl md:grid-cols-2 md:items-center">
+          <Image
+            src="/images/latest-six-flavors-light.webp"
+            alt="色の異なる6種類の切り餅を木の板に一列に並べた様子"
+            width={1536}
+            height={1024}
+            priority
+            sizes="(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw"
+            className="aspect-[2/1] w-full object-cover md:order-last md:aspect-[4/3]"
+          />
+          <div className="px-5 py-6 md:px-8 md:py-12 lg:px-14">
+            <h1 className="font-serifjp text-3xl leading-snug tracking-[0.08em] md:text-5xl md:leading-tight">
+              <span className="ym-phrase">飛騨高山の</span>
+              <span className="ym-phrase">切り餅6種</span>
             </h1>
-            <p className="mt-7 max-w-2xl leading-9 text-base/90">
-              飛騨高山で自家栽培したもち米「たかやまもち」でつくる切り餅。
-              <br className="hidden md:block" />
-              陣屋前朝市と通販で、ご家庭へお届けしています。
+            <p className="mt-3 leading-7 text-base/90">
+              六つの味を一袋ずつ。ご自宅用にも、贈りものにも。
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <TrackedLink
-                href="#popular"
-                event="hero_cta_click"
-                className="ym-btn ym-btn-lg ym-btn-on-dark min-w-60 bg-base/10 tracking-[0.12em]"
-              >
-                人気商品を見る
-              </TrackedLink>
-              <Link
-                href="/brand-story"
-                className="ym-btn ym-btn-lg ym-btn-on-dark min-w-60 tracking-[0.12em]"
-              >
+            <TrackedLink
+              href="/products#set-6"
+              event="hero_cta_click"
+              className="ym-btn ym-btn-lg ym-btn-on-dark-solid mt-5 w-full md:w-auto"
+            >
+              食べ比べセットを見る
+            </TrackedLink>
+            <div className="mt-2">
+              <Link href="/brand-story" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
                 山田もち店について
               </Link>
             </div>
