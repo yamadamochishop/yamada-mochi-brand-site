@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ProductCard } from '@/components/ProductCard';
 import { SectionHeading } from '@/components/SectionHeading';
+import { HonokaInvitation } from '@/components/HonokaInvitation';
 import { Cta } from '@/components/Cta';
 import { JsonLd } from '@/components/JsonLd';
 import { SetLineup } from '@/components/SetLineup';
@@ -39,7 +40,7 @@ export default function ProductsPage() {
         ])}
       />
       <JsonLd data={productListJsonLd(products)} />
-      <section className="ym-container py-24 md:py-32">
+      <section className="ym-container py-14 md:py-20">
         <SectionHeading
           eyebrow="PRODUCTS"
           title="飛騨高山の切り餅 6種類"
@@ -65,7 +66,7 @@ export default function ProductsPage() {
         </p>
         <div className="relative mb-16 aspect-[4/3] overflow-hidden bg-[#efe9dc] md:mb-20 md:aspect-[16/7]">
           <Image
-            src="/images/latest-six-flavors-light.webp"
+            src="/images/latest-six-flavors-dark.webp"
             alt="山田もち店の切り餅6種類を一列に並べた商品一覧"
             fill
             priority
@@ -96,6 +97,7 @@ export default function ProductsPage() {
           <SetDeliveryGuide />
         </div>
       </section>
+      <HonokaInvitation />
       <Cta />
     </main>
   );

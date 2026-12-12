@@ -8,6 +8,7 @@ export const staticIndexablePaths = [
   '/craft',
   '/products',
   '/seasonal',
+  '/honoka',
   '/gift',
   '/recipes',
   '/market',

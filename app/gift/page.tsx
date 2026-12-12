@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { HonokaInvitation } from '@/components/HonokaInvitation';
 import { Cta } from '@/components/Cta';
 import { JsonLd } from '@/components/JsonLd';
 import { PurchaseGuide } from '@/components/PurchaseGuide';
@@ -47,10 +48,10 @@ export default function GiftPage() {
         ])}
       />
       <JsonLd data={giftLineupJsonLd} />
-      <section className="ym-container grid gap-12 py-24 md:grid-cols-2 md:py-32">
+      <section className="ym-container grid gap-10 pb-14 pt-9 md:grid-cols-2 md:gap-16 md:py-16">
         <div className="self-center">
           <p className="mb-6 text-xs tracking-brand text-brown/85">GIFT</p>
-          <h1 className="font-serifjp text-4xl tracking-[0.14em] md:text-5xl xl:text-6xl">
+          <h1 className="font-serifjp text-4xl tracking-[0.14em] md:text-4xl xl:text-5xl">
             <span className="ym-phrase">飛騨高山の</span>
             <span className="ym-phrase">思い出を、</span>
             <br />
@@ -72,10 +73,10 @@ export default function GiftPage() {
             </Link>
           </div>
         </div>
-        <div className="relative aspect-square overflow-hidden md:aspect-[4/5]">
+        <div className="relative aspect-[5/4] overflow-hidden md:aspect-[9/10]">
           <Image
-            src="/images/latest-sixset-field.webp"
-            alt="飛騨高山の田んぼから贈る切り餅6種ギフト"
+            src="/images/latest-sixset-hands.webp"
+            alt="両手で差し出す六種の切り餅ギフト"
             fill
             priority
             sizes="(min-width: 768px) 50vw, 100vw"
@@ -200,6 +201,7 @@ export default function GiftPage() {
           </TrackedBaseLink>
         </div>
       </section>
+      <HonokaInvitation />
       <Cta title="季節のご挨拶に、高山もちを。" />
     </main>
   );

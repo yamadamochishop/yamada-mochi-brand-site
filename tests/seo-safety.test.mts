@@ -27,6 +27,7 @@ const currentIndexablePaths = [
   '/products/tamari',
   '/products/ebi',
   '/seasonal',
+  '/honoka',
   '/gift',
   '/recipes',
   '/recipes/mochi-yakikata',
@@ -336,6 +337,7 @@ test('Seasonal list: confirmed content and conservative schema are rendered safe
 
   // シャインマスカット大福: 終了商品として残すHuman確定の事実だけ。
   assert.match(html, /10(<!-- -->)?月のお品書き/);
+  assert.doesNotMatch(html, /今、店先にあるもの|>今月<|aria-current="date"/);
   assert.match(html, /シャインマスカット大福/);
   assert.match(html, /1個 300円（税込）/);
   assert.match(html, /9月〜11月/);
@@ -707,6 +709,7 @@ test('Images: only above-the-fold images are preloaded on key pages', async (con
   // 画面の下にある画像まで先読みすると、LCP画像の帯域を奪う。
   const expectedPreloads = new Map([
     ['/', 1], // ヒーローの1枚目だけ
+    ['/honoka', 1],
     ['/recipes', 1], // 冒頭のガイド1枚目だけ
     ['/products/plain', 1],
     ['/brand-story', 1],
@@ -1093,4 +1096,22 @@ test('YM-010 WP-1: home and gift link to the matching set variants', async (cont
   assert.doesNotMatch(home, /href="\/products#set-6"[^>]*>商品を見る<\/a>/);
   assert.match(gift, /href="#6-frozen-gift"[^>]*>冷凍便の贈りもの用を見る<\/a>/);
   assert.match(gift, /id="6-frozen-gift"/);
+});
+
+test('Renewal: still hero and a clear distinction between sweets and mochi orders', async (context) => {
+  if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
+  const readPage = async (path: string) =>
+    withoutScripts(
+      await (await fetch(localOrigin + path, { headers: productionHeaders() })).text(),
+    );
+  const home = await readPage('/');
+  assert.doesNotMatch(home, /<video|\.mp4/);
+  assert.match(home, /latest-sixset-hero/);
+  assert.match(home, /href="\/honoka"/);
+  const sweets = await readPage('/honoka');
+  assert.match(sweets, /オンライン販売は、現在準備中です。/);
+  assert.match(sweets, /陣屋前朝市限定/);
+  assert.match(sweets, /商品イメージ（AI生成）/);
+  assert.doesNotMatch(sweets, /を注文する|穂ノ果/);
+  assert.equal((sweets.match(/<h1\b/g) ?? []).length, 1);
 });

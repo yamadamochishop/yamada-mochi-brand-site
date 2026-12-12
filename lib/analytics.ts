@@ -1,6 +1,7 @@
 import type { BaseClickItem } from './base-click-items.ts';
 
 export type BaseClickPlacement =
+  | 'header'
   | 'online_shop'
   | 'set_card'
   | 'sticky_bar'
@@ -35,7 +36,8 @@ export function trackSalesChannelClick(
   window.gtag?.('event', 'sales_channel_click', { channel, placement });
 }
 
-export type TopPageEvent = 'top_cta_click' | 'hero_cta_click' | 'gift_cta_click';
+export type TopPageEvent =
+  'hero_gift_click' | 'top_cta_click' | 'hero_cta_click' | 'gift_cta_click';
 
 // ---------------------------------------------------------------------------
 // レシピ導線の計測（YM-009）

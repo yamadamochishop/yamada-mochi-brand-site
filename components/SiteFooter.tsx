@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/data/site';
+import { honokaName } from '@/data/honoka';
 import { TrackedBaseLink } from '@/components/TrackedBaseLink';
 
 const linkClassName =
@@ -8,6 +9,7 @@ const linkClassName =
 const productLinks = [
   { label: '商品一覧', href: '/products' },
   { label: '季節の商品', href: '/seasonal' },
+  { label: `${honokaName}のお菓子`, href: '/honoka' },
   { label: 'ギフト・食べ比べセット', href: '/gift' },
   { label: 'お餅のレシピ', href: '/recipes' },
 ];
