@@ -68,7 +68,13 @@ export function trackRecipeSectionNav(recipeSlug: string, sectionId: string) {
 export type RecipeInternalLinkType =
   'technique_guide' | 'related_recipe' | 'brand_story' | 'products_list';
 export type RecipeInternalPlacement =
-  'method_guide' | 'steps_footer' | 'faq' | 'related_recipes' | 'brand_note' | 'arrangement';
+  | 'method_guide'
+  | 'steps_footer'
+  | 'faq'
+  | 'related_recipes'
+  | 'brand_note'
+  | 'arrangement'
+  | `variation_${string}`; // 節の anchorId を使う（例: variation_frozen）。
 
 export function trackRecipeInternalClick({
   recipeSlug,

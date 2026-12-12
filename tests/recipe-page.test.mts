@@ -23,10 +23,10 @@ import {
   splitRecipeVariations,
   toRecipeListItem,
 } from '../lib/recipe-page.ts';
-import { products } from '../data/catalog.ts';
+import { frozenCookingNote, frozenStorageNote, products } from '../data/catalog.ts';
+import { recipes } from '../data/recipes.ts';
 import { recipeItemListJsonLd, recipeJsonLd } from '../lib/seo.ts';
 import type { RecipeRecord } from '../types/content-model.ts';
-import { frozenCookingNote } from '../data/catalog.ts';
 import { readFileSync } from 'node:fs';
 
 function fixture(overrides: Partial<RecipeRecord>): RecipeRecord {
@@ -398,6 +398,49 @@ test('YM-012: named and legacy anchors lead to the same variations', () => {
     recipe.steps.map((step) => step.instruction),
   );
   assert.equal(recipe.steps.length, 3);
+});
+
+test('I122: only the frozen variation changes from the pre-I122 recipe and SEO baseline', () => {
+  const baseline = JSON.parse(
+    readFileSync(new URL('./fixtures/i122-yakikata-baseline.json', import.meta.url), 'utf8'),
+  );
+  const recipe = publishedRecipes.find((item) => item.slug === 'mochi-yakikata')!;
+  const frozen = recipe.variations!.find((variation) => variation.anchorId === 'frozen')!;
+  const { afterText, link, ...originalFrozen } = frozen;
+  assert.equal(originalFrozen.text, frozenCookingNote);
+  assert.equal(afterText, frozenStorageNote);
+  assert.deepEqual(link, {
+    href: '/products#sets',
+    label: '冷凍便で届くセットを見る',
+    linkType: 'products_list',
+  });
+  assert.deepEqual(
+    {
+      seo: recipe.seo,
+      intro: recipe.intro,
+      variations: recipe.variations!.map((variation) =>
+        variation === frozen ? originalFrozen : variation,
+      ),
+      productVariations: {
+        title: recipe.productVariationsTitle,
+        navLabel: recipe.productVariationsNavLabel,
+        intro: recipe.productVariationsIntro,
+      },
+      relatedProductIds: recipe.relatedProductIds,
+      recipeJsonLd: recipeJsonLd(recipe),
+    },
+    baseline,
+  );
+});
+
+test('recipe variations: every internal link has an explicit anchor ID for tracking', () => {
+  for (const recipe of recipes) {
+    for (const variation of recipe.variations ?? []) {
+      if (variation.link) {
+        assert.ok(variation.anchorId?.trim(), `${recipe.slug}: ${variation.title}`);
+      }
+    }
+  }
 });
 
 test('YM-012: isobeyaki has four exact instructions, four related recipes and no old footer', () => {
