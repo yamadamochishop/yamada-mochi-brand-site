@@ -49,7 +49,7 @@ export default function HomePage() {
               大切な人へ。<span className="sr-only">山田もち店の切り餅</span>
             </h1>
           </div>
-          <TrackedLink href="/gift" event="hero_cta_click" className={styles.gift}>
+          <TrackedLink href="/gift" event="hero_gift_click" className={styles.gift}>
             贈り物を選ぶ
           </TrackedLink>
         </div>

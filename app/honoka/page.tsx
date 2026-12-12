@@ -1,5 +1,3 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -30,15 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function HonokaPage() {
-  const sweets = honokaSweets.map((sweet) => {
-    const photo = `/images/honoka-${sweet.slug}.jpg`;
-    const hasPhoto = existsSync(join(process.cwd(), 'public', photo));
-    return {
-      ...sweet,
-      image: hasPhoto ? photo : `/images/honoka-${sweet.slug}-concept.webp`,
-      isConcept: !hasPhoto,
-    };
-  });
+  const sweets = honokaSweets;
   const cookie = sweets.find((sweet) => sweet.slug === 'cookie-sandwich')!;
   const applePie = sweets.find((sweet) => sweet.slug === 'apple-pie')!;
 
@@ -48,9 +38,9 @@ export default function HonokaPage() {
         variant="honoka"
         next="#sweets"
         slides={[
-          { src: applePie.image, alt: '焼き色のついたアップルパイ', concept: applePie.isConcept },
+          applePie.photo,
           { src: '/images/shop-strawberry-daifuku-cut.jpg', alt: '苺大福の断面' },
-          { src: cookie.image, alt: '求肥入りのクッキーサンド', concept: cookie.isConcept },
+          cookie.photo,
         ]}
       >
         <div className={styles.heroCopy}>
@@ -82,13 +72,13 @@ export default function HonokaPage() {
             <article key={sweet.slug} className={styles.product}>
               <figure className={styles.productPhoto}>
                 <Image
-                  src={sweet.image}
-                  alt={sweet.isConcept ? `${sweet.name}の断面のイメージ` : sweet.name}
+                  src={sweet.photo.src}
+                  alt={sweet.photo.alt}
                   fill
                   sizes="(min-width: 768px) 55vw, 90vw"
                   className="object-cover"
                 />
-                {sweet.isConcept && (
+                {sweet.photo.concept && (
                   <figcaption className={styles.photoLabel}>商品イメージ（AI生成）</figcaption>
                 )}
               </figure>
@@ -150,7 +140,8 @@ export default function HonokaPage() {
           </div>
           <div className={styles.storyText}>
             <p>
-              飛騨高山で米を育て、餅をつき、陣屋前朝市に立つ。1975年創業の山田もち店が、家族で続けてきた仕事です。
+              飛騨高山で米を育て、餅をつき、陣屋前朝市に立つ。{site.founded}
+              の山田もち店が、家族で続けてきた仕事です。
             </p>
             <p>
               名古屋で料理を学んだ三代目が、その餅づくりの技をお菓子に生かしたいと始めたのが、穂ノ菓（ほのか）です。

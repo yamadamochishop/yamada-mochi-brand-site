@@ -18,6 +18,7 @@ export function ScrollHero({
   next: string;
 }) {
   const track = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState<number[]>([]);
   const [started, setStarted] = useState(false);
@@ -35,8 +36,10 @@ export function ScrollHero({
       frame = 0;
       const { top, height } = root.getBoundingClientRect();
       if (top < -height || top > innerHeight) return;
-      const progress = Math.max(0, -top / height);
-      const position = Math.min(slides.length - 1, Math.floor((progress + 0.055) / 0.13));
+      // 固定区間を写真枚数で等分。高さの小さい端末では通常スクロールの前半で切り替える。
+      const pinned = height - (stage.current?.offsetHeight ?? height);
+      const progress = Math.max(0, -top / (pinned > 1 ? pinned : height * 0.4));
+      const position = Math.min(slides.length - 1, Math.floor(progress * slides.length));
       if (position !== step) {
         step = position;
         if (position > 0) setStarted(true);
@@ -53,7 +56,7 @@ export function ScrollHero({
       frame = 0;
       step = -1;
       if (reduce.matches || network?.saveData) {
-        setInteractive(false);
+        setInteractive(!network?.saveData);
         setIndex(0);
         return;
       }
@@ -82,7 +85,7 @@ export function ScrollHero({
       className={styles[variant]}
       aria-label={variant === 'mochi' ? '飛騨高山の切り餅' : '穂ノ菓のお菓子'}
     >
-      <div className={styles.stage}>
+      <div ref={stage} className={styles.stage}>
         <div className={styles.art}>
           {slides.map(({ src, alt, concept }, i) =>
             i === 0 || started ? (

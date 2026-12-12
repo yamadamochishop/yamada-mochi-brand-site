@@ -146,7 +146,7 @@ export function SiteHeader() {
           rel="noopener noreferrer"
           className="ym-head-shop"
           aria-label="オンラインショップ（別のタブで開く）"
-          onClick={() => trackBaseClick('online_shop')}
+          onClick={() => trackBaseClick('header')}
         >
           <ShoppingBag size={19} strokeWidth={1.4} aria-hidden="true" />
           <span className="hidden sm:inline">オンラインショップ</span>

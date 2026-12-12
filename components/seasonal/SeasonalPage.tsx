@@ -182,7 +182,6 @@ function MonthChips() {
           <li key={month} className="snap-start">
             <a
               href={`#month-${month}`}
-
               className={`inline-flex min-h-11 min-w-12 items-center justify-center border px-3 text-sm transition hover:border-green hover:text-green ${
                 month === SEASONAL_LISTING_MONTH
                   ? 'border-green bg-green text-base'

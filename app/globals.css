@@ -213,8 +213,8 @@ summary {
   background: #f8f6f2;
   color: #312921;
 }
-.ym-home-head :focus-visible,
-.ym-home :focus-visible {
+.ym-home-head .ym-head-row :focus-visible,
+.ym-home > section:first-child :focus-visible {
   outline-color: #b99556;
 }
 .ym-home {
