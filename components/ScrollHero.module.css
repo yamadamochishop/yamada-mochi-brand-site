@@ -1,0 +1,191 @@
+.mochi,
+.honoka {
+  position: relative;
+}
+.mochi {
+  background: #191410;
+  color: #fffaf1;
+}
+.honoka {
+  background: #fbf8f1;
+  color: #4c301f;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  min-height: max(680px, 100svh);
+  display: flex;
+  align-items: center;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 650px) {
+  .mochi:has(.dots)::after,
+  .honoka:has(.dots)::after {
+    content: '';
+    display: block;
+    height: 27svh;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+  }
+}
+.art,
+.photo {
+  position: absolute;
+  inset: 0;
+}
+.art {
+  left: 19%;
+  z-index: -1;
+  overflow: hidden;
+}
+.photo {
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  pointer-events: none;
+}
+.photo:first-child,
+.photo[data-visible='true'] {
+  opacity: 1;
+}
+.photo img {
+  object-fit: cover;
+}
+.photo figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #fffcf3ec;
+  font-size: 0.72rem;
+  padding: 0.4rem 0.7rem;
+  color: #453222;
+}
+.mochi .art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #191410 1%, rgba(25, 20, 16, 0.8) 15%, transparent 55%),
+    linear-gradient(#110c09ce, transparent 30%, transparent 68%, #160f09ad);
+}
+.dots {
+  position: absolute;
+  bottom: 3%;
+  right: 5vw;
+  display: flex;
+  z-index: 1;
+}
+.dots button {
+  height: 44px;
+  width: 48px;
+  font:
+    14px Georgia,
+    serif;
+  letter-spacing: 0.12em;
+  color: white;
+  text-shadow: 0 1px 4px #1b120c;
+  background: #20170c91;
+}
+.dots button::after {
+  content: '';
+  display: block;
+  width: 26px;
+  height: 1px;
+  margin: 7px auto 0;
+  background: currentColor;
+  opacity: 0.42;
+}
+.dots button[aria-pressed='true']::after,
+.dots button:hover::after {
+  height: 2px;
+  opacity: 1;
+}
+.scroll {
+  position: absolute;
+  bottom: 3%;
+  left: 5%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font:
+    11px Georgia,
+    serif;
+  letter-spacing: 0.22em;
+}
+.scroll span {
+  font-size: 19px;
+}
+.honoka .stage {
+  padding: 118px 6% 78px;
+  gap: 6%;
+  justify-content: space-between;
+}
+.honoka .art {
+  position: relative;
+  left: 0;
+  width: 60%;
+  height: clamp(458px, 68svh, 820px);
+  background: #ece4d5;
+}
+.honoka .dots {
+  left: 18px;
+  right: auto;
+  bottom: 18px;
+}
+.honoka .photo img {
+  object-position: 50% 60%;
+}
+@media (max-width: 767px) {
+  .stage {
+    min-height: max(600px, 100svh);
+  }
+  .art {
+    left: 0;
+  }
+  .mochi .photo {
+    top: 12%;
+    bottom: 11%;
+    mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  }
+  .mochi .art::after {
+    background:
+      linear-gradient(90deg, #19100ce6, #241708ac 36%, transparent 74%),
+      linear-gradient(#160e07ca, transparent 42%, transparent 65%, #20150de6);
+  }
+  .mochi .photo:first-child img {
+    object-position: 51% center;
+  }
+  .mochi .photo:nth-child(2) img {
+    object-position: 20% center;
+  }
+  .mochi .photo:nth-child(3) img {
+    object-position: 57% center;
+  }
+  .honoka .stage {
+    padding: 91px 5% 65px;
+    gap: 24px;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .honoka .art {
+    width: 100%;
+    height: clamp(225px, 40svh, 420px);
+  }
+  .honoka .dots {
+    bottom: 0;
+    left: 0;
+  }
+  .honoka .photo figcaption {
+    font-size: 0.64rem;
+  }
+  .scroll {
+    bottom: 1.5%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}

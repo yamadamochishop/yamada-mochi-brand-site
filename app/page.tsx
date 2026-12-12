@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { HeroVideo } from '@/components/HeroVideo';
+import { ScrollHero } from '@/components/ScrollHero';
+import { honokaName, honokaNotice } from '@/data/honoka';
+import styles from './home.module.css';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TrackedLink } from '@/components/TrackedLink';
 import { RecipeGuideLinks } from '@/components/recipe/RecipeGuideLinks';
@@ -28,51 +30,73 @@ export default function HomePage() {
   const recipeGuides = getRecipeGuides();
 
   return (
-    <main className="ym-page">
-      <section className="relative min-h-[78vh] overflow-hidden bg-green text-base md:min-h-[88vh]">
-        <div className="absolute inset-0">
-          <HeroVideo />
-          {/* スマホでは本文が画面幅いっぱいに重なるため、全体を少し沈めて読みやすくする。 */}
-          <div className="absolute inset-0 bg-green/50 md:bg-transparent" />
-          {/* 動画の明るいカット（打ち粉の台、餅つき機）でも、本文とボタンの文字が
-              コントラスト比4.5:1を下回らない濃さにしている。 */}
-          <div className="absolute inset-0 bg-gradient-to-r from-green/80 via-green/55 to-green/30 md:from-green/85 md:via-green/65 md:to-green/10" />
-        </div>
-        <div className="relative mx-auto flex min-h-[78vh] max-w-7xl items-center px-5 py-24 md:min-h-[88vh] md:px-8">
-          <div className="max-w-3xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.42)]">
-            <p className="mb-7 text-xs font-semibold tracking-brand text-base/80">
-              FROM HIDA TAKAYAMA
-            </p>
-            <h1 className="font-serifjp text-4xl tracking-[0.14em] sm:text-5xl md:text-7xl">
-              思い出に残る
+    <main className="ym-page ym-home">
+      <ScrollHero
+        variant="mochi"
+        next="#selection"
+        slides={[
+          { src: '/images/latest-sixset-hero.webp', alt: '六種の切り餅の贈答箱' },
+          { src: '/images/latest-sixset-hands.webp', alt: '両手で手渡す切り餅' },
+          { src: '/images/latest-sixset-table.webp', alt: '木の板に並ぶ六種の切り餅' },
+        ]}
+      >
+        <div className={styles.intro}>
+          <div className={styles.poem}>
+            <p>飛騨高山　陣屋前朝市</p>
+            <h1>
+              飛騨の実りを、
               <br />
-              お餅を。
+              大切な人へ。<span className="sr-only">山田もち店の切り餅</span>
             </h1>
-            <p className="mt-7 max-w-2xl leading-9 text-base/90">
-              飛騨高山で自家栽培したもち米「たかやまもち」でつくる切り餅。
-              <br className="hidden md:block" />
-              陣屋前朝市と通販で、ご家庭へお届けしています。
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <TrackedLink
-                href="#popular"
-                event="hero_cta_click"
-                className="ym-btn ym-btn-lg ym-btn-on-dark min-w-60 bg-base/10 tracking-[0.12em]"
-              >
-                人気商品を見る
-              </TrackedLink>
-              <Link
-                href="/brand-story"
-                className="ym-btn ym-btn-lg ym-btn-on-dark min-w-60 tracking-[0.12em]"
-              >
-                山田もち店について
-              </Link>
-            </div>
           </div>
+          <TrackedLink href="/gift" event="hero_cta_click" className={styles.gift}>
+            贈り物を選ぶ
+          </TrackedLink>
         </div>
+      </ScrollHero>
+      <section id="selection" aria-label="お餅とお菓子" className={styles.selection}>
+        <Link href="/products" prefetch={false}>
+          <span className={styles.thumbnail}>
+            <Image
+              src="/images/latest-six-flavors-dark.webp"
+              fill
+              alt=""
+              sizes="(min-width:961px) 19vw, 37vw"
+            />
+          </span>
+          <div>
+            <small>KIRIMOCHI</small>
+            <h2>六種の切り餅</h2>
+            <p>
+              飛騨高山で育てたもち米を、
+              <br />
+              家族で六つの味に仕立てました。
+            </p>
+            <span className={styles.arrow}>お餅を選ぶ</span>
+          </div>
+        </Link>
+        <Link href="/honoka" prefetch={false}>
+          <span className={styles.thumbnail}>
+            <Image
+              src="/images/shop-applepie-daifuku-set.jpg"
+              fill
+              alt=""
+              sizes="(min-width:961px) 19vw, 37vw"
+            />
+          </span>
+          <div>
+            <small>HONOKA</small>
+            <h2>{honokaName}のお菓子</h2>
+            <p>アップルパイと、季節の大福。</p>
+            <strong>{honokaNotice}</strong>
+            <span className={styles.arrow}>お菓子を見る</span>
+          </div>
+        </Link>
       </section>
-
-      <section aria-labelledby="home-news-title" className="border-b border-sumi/10 bg-base py-10 md:py-12">
+      <section
+        aria-labelledby="home-news-title"
+        className="border-y border-sumi/10 bg-[#f6f2ea] py-10 md:py-12"
+      >
         <div className="ym-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -97,7 +121,7 @@ export default function HomePage() {
             {homeNewsItems(news).map((item) => (
               <article
                 key={item.id}
-                className="border border-sumi/10 bg-kinari px-5 py-5 transition-colors hover:border-brown/40 md:px-6"
+                className="border-t border-sumi/20 px-1 py-5 transition-colors hover:border-brown/40 md:px-6"
               >
                 <time
                   dateTime={item.date.replaceAll('.', '-')}
@@ -125,7 +149,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="popular" className="bg-kinari py-20 md:py-28">
+      <section id="popular" className="bg-[#efe9dc] py-20 md:py-28">
         <div className="ym-container grid items-center gap-10 md:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden">
             <Image
@@ -212,7 +236,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-green py-20 text-base md:py-28">
+      <section className="bg-[#2d241e] py-20 text-base md:py-28">
         <div className="ym-container grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr]">
           <div className="relative aspect-[16/10] overflow-hidden">
             <Image
@@ -290,7 +314,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-purchase-area className="bg-green px-5 py-24 text-base md:px-8 md:py-32">
+      <section data-purchase-area className="bg-[#221c18] px-5 py-24 text-base md:px-8 md:py-32">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-xs tracking-brand text-base/70">ONLINE SHOP</p>
           <h2 className="mt-5 font-serifjp text-3xl leading-relaxed tracking-[0.12em] md:text-5xl">

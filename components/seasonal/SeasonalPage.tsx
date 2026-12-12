@@ -28,7 +28,7 @@ function StatusBadge({ label }: { label: SeasonalStatusLabel }) {
       className={`inline-flex min-h-7 items-center rounded-full px-3 text-xs font-semibold tracking-[0.08em] ${statusBadgeClasses[label]}`}
     >
       <span aria-hidden="true" className="mr-2 h-1.5 w-1.5 rounded-full bg-current" />
-      {label}
+      {label === '販売中' ? SEASONAL_LISTING_MONTH + '月掲載時点で販売中' : label}
     </span>
   );
 }
@@ -148,9 +148,9 @@ function CurrentMonthPanel() {
       aria-labelledby="current-month-title"
       className="border border-sumi/15 bg-[#eee8dc] p-6 md:p-8"
     >
-      <p className="text-xs tracking-brand text-brown/85">THIS MONTH</p>
+      <p className="text-xs tracking-brand text-brown/85">SEASONAL MENU</p>
       <h2 id="current-month-title" className="mt-3 font-serifjp text-2xl tracking-[0.12em]">
-        {SEASONAL_LISTING_MONTH}月のお品書き
+        {SEASONAL_LISTING_MONTH}月のお品書き（掲載時点）
       </h2>
       <ol className="mt-6 divide-y divide-sumi/10 border-y border-sumi/10">
         {model.currentProducts.map((product) => (
@@ -160,8 +160,12 @@ function CurrentMonthPanel() {
           </li>
         ))}
       </ol>
-      <Link href="#now" data-seasonal-cta="current" className={`${buttonClass} mt-7 w-full`}>
-        今の商品をくわしく見る
+      <Link
+        href="#annual-flow-title"
+        data-seasonal-cta="current"
+        className={`${buttonClass} mt-7 w-full`}
+      >
+        月ごとのお品書きを見る
       </Link>
     </aside>
   );
@@ -178,7 +182,7 @@ function MonthChips() {
           <li key={month} className="snap-start">
             <a
               href={`#month-${month}`}
-              aria-current={month === SEASONAL_LISTING_MONTH ? 'date' : undefined}
+
               className={`inline-flex min-h-11 min-w-12 items-center justify-center border px-3 text-sm transition hover:border-green hover:text-green ${
                 month === SEASONAL_LISTING_MONTH
                   ? 'border-green bg-green text-base'
@@ -302,7 +306,7 @@ function AnnualFlow() {
                 {month}月
               </h3>
               {month === SEASONAL_LISTING_MONTH ? (
-                <span className="text-xs tracking-[0.08em] text-green">今月</span>
+                <span className="text-xs tracking-[0.08em] text-green">掲載月</span>
               ) : null}
             </div>
             <ul className="mt-5 space-y-2 border-t border-sumi/10 pt-4 text-sm leading-7 text-sumi/75">
@@ -434,6 +438,13 @@ export function SeasonalPage() {
             <p className="mt-8 max-w-2xl leading-9 text-sumi/70">
               山田もち店では、一年を通してお届けする定番の切り餅のほかに、その時期にしか並ばないものを少しずつつくっています。飛騨高山の季節に合わせて、餅・漬物・パイ・大福と、季節ごとに顔ぶれが入れ替わります。
             </p>
+            <Link
+              href="/honoka"
+              prefetch={false}
+              className="inline-flex mt-6 py-3 font-serifjp tracking-[0.12em] border-b border-brown/60"
+            >
+              穂ノ菓のお菓子を見る　→
+            </Link>
           </div>
           <CurrentMonthPanel />
         </div>
@@ -445,9 +456,9 @@ export function SeasonalPage() {
       <div className="bg-white/45 py-20 md:py-28">
         <div className="ym-container">
           <section id="now" aria-labelledby="now-title" className="scroll-mt-24">
-            <p className="text-xs tracking-brand text-brown/85">NOW</p>
+            <p className="text-xs tracking-brand text-brown/85">FROM THE MARKET</p>
             <h2 id="now-title" className="mt-4 font-serifjp text-3xl tracking-[0.12em] md:text-5xl">
-              今、店先にあるもの
+              {SEASONAL_LISTING_MONTH}月にご紹介した品
             </h2>
             <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {model.currentProducts.map((product) => (

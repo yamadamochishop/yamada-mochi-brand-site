@@ -1,21 +1,26 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import Image from 'next/image';
+import { trackBaseClick } from '@/lib/analytics';
+import { honokaName } from '@/data/honoka';
+import { ArrowLeft, ShoppingBag, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { site } from '@/data/site';
 
 const nav = [
-  ['ブランド', '/brand-story'],
-  ['商品', '/products'],
-  ['季節', '/seasonal'],
+  ['お餅', '/products'],
+  ['贈り物', '/gift'],
+  [honokaName + 'のお菓子', '/honoka'],
+  ['陣屋前朝市', '/market'],
   ['レシピ', '/recipes'],
+  ['山田もち店について', '/brand-story'],
+  ['季節', '/seasonal'],
   ['ものづくり', '/craft'],
   ['三代目の想い', '/third-generation'],
-  ['ギフト', '/gift'],
-  ['朝市', '/market'],
-  ['FAQ', '/faq'],
+  ['よくある質問', '/faq'],
+  ['お知らせ', '/news'],
 ];
 
 /** 今いるページ（または配下のページ）がそのナビ項目に属するか。 */
@@ -85,45 +90,71 @@ export function SiteHeader() {
     }
   }, [isOpen]);
 
+  if (pathname === '/honoka')
+    return (
+      <header className="honoka-head">
+        <Link href="/" prefetch={false} className="inline-flex gap-2 items-center">
+          <ArrowLeft size={17} aria-hidden="true" />
+          山田もち店へ
+        </Link>
+        <Link href="/honoka" aria-current="page" className="honoka-title" prefetch={false}>
+          <Image src="/images/honoka-logo.webp" width={68} height={68} alt={honokaName} />
+        </Link>
+        <nav aria-label="穂ノ菓のご案内">
+          <a href="#story">穂ノ菓について</a>
+          <a href="#sweets">お菓子</a>
+          <a href="#market">朝市の大福</a>
+        </nav>
+      </header>
+    );
+
   return (
-    <header className="sticky top-0 z-50 border-b border-sumi/10 bg-base/90 backdrop-blur">
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-        <Link href="/" className="group flex items-center gap-3" onClick={() => setIsOpen(false)}>
-          <span className="grid h-11 w-11 place-items-center rounded-full border border-sumi/35 font-serifjp text-xl">
+    <header className={`ym-head ${pathname === '/' ? 'ym-home-head' : 'sticky top-0'}`}>
+      <div className="ym-head-row">
+        <Link href="/" prefetch={false} className="ym-brand" onClick={() => setIsOpen(false)}>
+          <span aria-hidden="true" className="ym-mark">
             山
           </span>
           <span>
-            <span className="block font-serifjp text-lg tracking-[0.2em]">{site.name}</span>
-            <span className="block text-xs tracking-brand text-sumi/65">{site.enName}</span>
+            {site.name}
+            <small>{site.enName}</small>
           </span>
         </Link>
-        <nav
-          aria-label="メインナビゲーション"
-          className="hidden items-center gap-4 text-sm tracking-[0.04em] text-sumi/70 lg:flex xl:gap-7 xl:tracking-[0.12em]"
-        >
-          {nav.map(([label, href]) => (
+        <nav aria-label="メインナビゲーション" className="hidden lg:flex">
+          {nav.slice(0, 7).map(([label, href]) => (
             <Link
               key={href}
               href={href}
+              prefetch={false}
               aria-current={ariaCurrent(pathname, href)}
-              className={`whitespace-nowrap py-2 underline-offset-[10px] transition-colors hover:text-sumi ${
-                isCurrentSection(pathname, href) ? 'text-sumi underline decoration-brown/60' : ''
-              }`}
             >
               {label}
             </Link>
           ))}
-          <Link
-            href="/products"
-            className="whitespace-nowrap border border-sumi px-4 py-3 text-sumi transition-colors hover:bg-sumi hover:text-[#f8f6f2] xl:px-5"
-          >
-            商品を選ぶ
-          </Link>
         </nav>
+        <Link
+          href="/honoka"
+          prefetch={false}
+          className="ym-small-sweets"
+          aria-label="穂ノ菓のお菓子"
+        >
+          お菓子
+        </Link>
+        <a
+          href={site.baseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ym-head-shop"
+          aria-label="オンラインショップ（別のタブで開く）"
+          onClick={() => trackBaseClick('online_shop')}
+        >
+          <ShoppingBag size={19} strokeWidth={1.4} aria-hidden="true" />
+          <span className="hidden sm:inline">オンラインショップ</span>
+        </a>
         <button
           ref={menuButtonRef}
           type="button"
-          className="grid h-11 w-11 place-items-center border border-sumi/25 text-sumi lg:hidden"
+          className="grid h-11 w-11 place-items-center lg:hidden"
           aria-label={isOpen ? 'メニューを閉じる' : 'メニューを開く'}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
@@ -142,6 +173,7 @@ export function SiteHeader() {
           {nav.map(([label, href]) => (
             <Link
               key={href}
+              prefetch={false}
               href={href}
               aria-current={ariaCurrent(pathname, href)}
               className={`flex items-center justify-between border-b border-sumi/10 py-4 text-sm tracking-[0.12em] ${
@@ -157,6 +189,7 @@ export function SiteHeader() {
           ))}
           <Link
             href="/products"
+            prefetch={false}
             className="mt-5 bg-sumi px-5 py-4 text-center text-sm tracking-[0.12em] text-base"
             onClick={() => setIsOpen(false)}
           >

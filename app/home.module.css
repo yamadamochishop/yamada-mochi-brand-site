@@ -1,0 +1,191 @@
+.intro {
+  margin: 72px 0 0 clamp(96px, 11vw, 220px);
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  position: relative;
+}
+.poem {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.poem p,
+.poem h1 {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+.poem p {
+  position: absolute;
+  top: 2px;
+  right: -24px;
+  color: #efdab1;
+  font-size: 0.9rem;
+  letter-spacing: 0.29em;
+}
+.poem h1 {
+  font-size: clamp(2.4rem, min(3.25vw, 5.6svh), 4.25rem);
+  line-height: 1.72;
+  letter-spacing: 0.19em;
+}
+.gift,
+.arrow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  letter-spacing: 0.15em;
+  justify-content: space-between;
+}
+.gift {
+  border-bottom: 1px solid #ceb78b;
+  margin-top: clamp(24px, 6svh, 75px);
+  padding: 15px 0;
+  font-size: 1.08rem;
+  width: clamp(202px, 16vw, 270px);
+}
+.arrow {
+  width: fit-content;
+  font-size: 0.92rem;
+  margin-top: 1rem;
+  min-height: 40px;
+}
+.gift::after,
+.arrow::after {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 7px;
+  transform: skewX(45deg);
+  border: solid #b29158;
+  border-width: 0 1px 1px 0;
+  transition: translate 0.25s;
+}
+.gift:hover::after,
+.selection a:hover .arrow::after {
+  translate: 6px;
+}
+.selection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1580px;
+  gap: 6%;
+  padding: clamp(44px, 5vw, 87px) 5%;
+  margin: auto;
+}
+.selection a {
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
+.thumbnail {
+  display: block;
+  position: relative;
+  width: 45%;
+  aspect-ratio: 1.28;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.thumbnail img {
+  object-fit: cover;
+  transition: transform 0.65s;
+}
+.selection a:hover img {
+  transform: scale(1.035);
+}
+.selection small {
+  color: #886735;
+  font:
+    12px Georgia,
+    serif;
+  letter-spacing: 0.2em;
+}
+.selection h2 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  letter-spacing: 0.12em;
+  margin: 0.5rem 0;
+}
+.selection p {
+  font-size: 0.94rem;
+  line-height: 2;
+}
+.selection strong {
+  text-wrap: balance;
+  display: block;
+  color: #90412c;
+  font:
+    400 0.8rem/2 'Hiragino Sans',
+    sans-serif;
+}
+@media (max-width: 1150px) {
+  .selection {
+    padding-inline: 4%;
+    gap: 4%;
+  }
+  .thumbnail {
+    width: 40%;
+  }
+  .selection p {
+    font-size: 0.84rem;
+  }
+  .selection strong {
+    font-size: 0.76rem;
+  }
+}
+@media (max-width: 960px) {
+  .selection {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    gap: 24px;
+    padding-block: 26px;
+  }
+  .selection a + a {
+    border-top: 1px solid #ded0bb;
+    padding-top: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .intro {
+    margin: 36px 0 0 7%;
+  }
+  .poem {
+    justify-content: flex-start;
+  }
+  .poem p {
+    position: static;
+    order: 2;
+    margin-left: 9px;
+    font-size: 0.75rem;
+  }
+  .poem h1 {
+    font-size: clamp(1.8rem, 4svh, 2.35rem);
+    line-height: 1.55;
+  }
+  .gift {
+    font-size: 0.95rem;
+    width: 178px;
+  }
+  .selection h2 {
+    font-size: clamp(1.04rem, 4.8vw, 1.38rem);
+    margin: 6px 0;
+    letter-spacing: 0.06em;
+  }
+  .selection p,
+  .selection strong {
+    font-size: 0.77rem;
+    line-height: 1.8;
+  }
+  .arrow {
+    margin: 3px 0 0;
+    font-size: 0.82rem;
+    gap: 16px;
+  }
+  .thumbnail {
+    aspect-ratio: 1.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumbnail img,
+  .gift::after,
+  .arrow::after {
+    transition: none;
+  }
+}

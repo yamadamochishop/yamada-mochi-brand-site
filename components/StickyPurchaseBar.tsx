@@ -46,7 +46,8 @@ export function StickyPurchaseBar() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  const visible = pathname !== '/seasonal' && hasScrolled && !overlapsPurchaseArea;
+  const visible =
+    pathname !== '/seasonal' && pathname !== '/honoka' && hasScrolled && !overlapsPurchaseArea;
   return (
     <aside
       aria-label="購入メニュー"
