@@ -29,6 +29,7 @@ const currentIndexablePaths = [
   '/seasonal',
   '/honoka',
   '/gift',
+  '/new-year-mochi',
   '/recipes',
   '/recipes/mochi-yakikata',
   '/recipes/isobeyaki',
@@ -818,6 +819,7 @@ test('F: sitemap contains every current URL once and no legacy URL', async () =>
   const response = await fetch(`${localOrigin}/sitemap.xml`, { headers: productionHeaders() });
   assert.equal(response.status, 200);
   const xml = await response.text();
+  assert.doesNotMatch(xml, /<lastmod>/, 'Do not present deployment time as editorial updates');
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.equal(locations.length, new Set(locations).size, 'Duplicate sitemap URL');
   assert.deepEqual(
@@ -1114,4 +1116,61 @@ test('Renewal: still hero and a clear distinction between sweets and mochi order
   assert.match(sweets, /商品イメージ（AI生成）/);
   assert.doesNotMatch(sweets, /を注文する|穂ノ果/);
   assert.equal((sweets.match(/<h1\b/g) ?? []).length, 1);
+});
+
+test('New Year: the initial HTML connects seasonal search, quantity examples, gifts and shipping', async (context) => {
+  if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
+  const { winterShippingNewsId } = await import('../lib/home-news.ts');
+  const { setLineup, slicesPerBag, fixedSetVariants, products } =
+    await import('../data/catalog.ts');
+  assert.equal(slicesPerBag, 4);
+  assert.equal(products.length, 6);
+  for (const p of products) assert.equal(p.content, `200g（${slicesPerBag}枚）`);
+  for (const v of fixedSetVariants)
+    assert.equal(v.content, `200g（${slicesPerBag}枚入り）× ${v.bags}袋`);
+  const htmlAt = async (path: string) =>
+    (await fetch(localOrigin + path, { headers: productionHeaders() })).text();
+  const path = '/new-year-mochi';
+  const html = await htmlAt(path);
+  const visible = withoutScripts(html).replace(/<!--.*?-->/g, '');
+  assert.equal((visible.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(visible, /4人 × 1枚 × 3回で12枚/);
+  assert.match(visible, /冷凍便で届いた食べ比べセットは、真空パック/);
+  assert.ok(!visible.includes('href="/news#' + winterShippingNewsId + '"'));
+  const newsBody = withoutScripts(await htmlAt('/news'));
+  assert.ok(newsBody.includes('id="' + winterShippingNewsId + '"'));
+  assert.ok(newsBody.includes('年内発送分のご注文受付'));
+  for (const s of setLineup) {
+    assert.ok(visible.includes(s.homePrice));
+    assert.ok(visible.includes(s.gift.price));
+    assert.ok(visible.includes('計' + s.bags * 4 + '枚'));
+  }
+  for (const target of [
+    '/products/plain',
+    '/products/kombu',
+    '/products#sets',
+    '/gift',
+    '/recipes/kombu-mochi-ozoni-fu',
+    '/recipes/mochi-yakikata#frozen',
+    '/news',
+  ]) {
+    assert.ok(visible.includes('href="' + target + '"'), target);
+    const [route, id] = target.split('#');
+    assert.ok((currentIndexablePaths as readonly string[]).includes(route), route);
+    if (id) assert.ok(withoutScripts(await htmlAt(route)).includes('id="' + id + '"'), id);
+  }
+  for (const origin of ['/', '/products', '/recipes/mochi-yakikata', '/recipes/isobeyaki']) {
+    const body = withoutScripts(await htmlAt(origin));
+    assert.ok(body.includes('href="' + path + '"'), origin);
+    if (origin === '/') assert.ok(!body.includes('href="/news#' + winterShippingNewsId + '"'));
+  }
+  assert.match(html, /max-image-preview:large/);
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(
+    (m) => JSON.parse(m[1]),
+  );
+  const guide = schemas.find((s) => s['@type'] === 'WebPage');
+  assert.equal(guide.url, productionOrigin + path);
+  assert.equal(guide.author['@id'], productionOrigin + '/#organization');
+  assert.ok(schemas.some((s) => s['@type'] === 'BreadcrumbList'));
+  assert.ok(!schemas.some((s) => s['@type'] === 'Product' || s['@type'] === 'Recipe'));
 });

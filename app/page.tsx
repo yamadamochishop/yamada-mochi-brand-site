@@ -112,6 +112,15 @@ export default function HomePage() {
               お知らせ一覧を見る →
             </Link>
           </div>
+          <div className="mt-4 flex flex-wrap gap-x-6 text-sm leading-7 text-green">
+            <Link
+              href="/new-year-mochi"
+              prefetch={false}
+              className="inline-flex min-h-11 items-center underline underline-offset-8"
+            >
+              お正月の切り餅の選び方と枚数の目安
+            </Link>
+          </div>
           <WinterNotice
             headingLevel={3}
             detailHref={`/news#${winterShippingNewsId}`}

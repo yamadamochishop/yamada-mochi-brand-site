@@ -2,14 +2,17 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ArticlePurchaseCTA } from '@/components/ArticlePurchaseCTA';
 import { site } from '@/data/site';
-import { pageOpenGraph } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbJsonLd, pageOpenGraph } from '@/lib/seo';
+
+const marketDescription = `飛騨高山・陣屋前朝市で山田もち店の切り餅をお求めいただけます。営業時間は${site.market.hours}。${site.market.access}天候・都合により休業する場合があります。`;
 
 export const metadata: Metadata = {
-  title: '陣屋前朝市',
-  description: '山田もち店が出店する飛騨高山・陣屋前朝市の営業時間、アクセス、通販情報。',
+  title: '飛騨高山・陣屋前朝市の営業時間とアクセス',
+  description: marketDescription,
   openGraph: pageOpenGraph({
-    title: '陣屋前朝市｜山田もち店',
-    description: '山田もち店が出店する飛騨高山・陣屋前朝市の営業時間、アクセス、通販情報。',
+    title: '飛騨高山・陣屋前朝市の営業時間とアクセス｜山田もち店',
+    description: marketDescription,
     path: '/market',
     image: '/images/latest-morning-market.webp',
     imageAlt: '人々が行き交う飛騨高山の陣屋前朝市',
@@ -23,6 +26,12 @@ export default function MarketPage() {
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.market.mapQuery)}`;
   return (
     <main className="ym-page">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'ホーム', path: '/' },
+          { name: '陣屋前朝市', path: '/market' },
+        ])}
+      />
       <section className="ym-container py-24 md:py-32">
         <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
           <div className="relative aspect-[16/10] overflow-hidden">

@@ -47,6 +47,7 @@ export function siteJsonLd() {
         description: site.description,
         url: site.siteUrl,
         telephone: site.tel,
+        image: absoluteUrl('/images/og-yamada-mochi.webp'),
         address: {
           '@type': 'PostalAddress',
           addressRegion: '岐阜県',
@@ -98,6 +99,8 @@ export function productSchema(product: Product) {
   return {
     '@type': 'Product',
     name: `${product.name} 高山もち`,
+    manufacturer: { '@id': organizationId },
+    size: product.content,
     url: absoluteUrl(`/products/${product.slug}`),
     image: absoluteUrl(product.image),
     description: product.seo.description,
@@ -107,6 +110,7 @@ export function productSchema(product: Product) {
     },
     offers: {
       '@type': 'Offer',
+      seller: { '@id': organizationId },
       price: numericPrice(product.price),
       priceCurrency: 'JPY',
       url: product.baseUrl,
@@ -144,6 +148,7 @@ export function catalogSetSchema(product: CatalogSet) {
     url: product.baseUrl,
     offers: {
       '@type': 'Offer',
+      seller: { '@id': organizationId },
       price: numericPrice(product.price),
       priceCurrency: 'JPY',
       url: product.baseUrl,
@@ -168,6 +173,7 @@ export function setListJsonLd(variants: FixedSetVariant[], path: '/products' | '
         url: absoluteUrl(`${path}#${variant.id}`),
         offers: {
           '@type': 'Offer',
+          seller: { '@id': organizationId },
           price: numericPrice(variant.price),
           priceCurrency: 'JPY',
           ...(/\/items\/\d+$/.test(variant.baseUrl) ? { url: variant.baseUrl } : {}),
