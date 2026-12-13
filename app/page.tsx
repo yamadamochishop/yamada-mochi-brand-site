@@ -120,20 +120,12 @@ export default function HomePage() {
             >
               お正月の切り餅の選び方と枚数の目安
             </Link>
-            {news
-              .filter((item) => item.id === winterShippingNewsId)
-              .map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/news#${item.id}`}
-                  prefetch={false}
-                  className="inline-flex min-h-11 items-center underline underline-offset-8"
-                >
-                  {item.title}
-                </Link>
-              ))}
           </div>
-          <WinterNotice headingLevel={3} spacingClassName="mt-6" />
+          <WinterNotice
+            headingLevel={3}
+            detailHref={`/news#${winterShippingNewsId}`}
+            spacingClassName="mt-6"
+          />
           <div className="mt-6 grid gap-3 md:grid-cols-2">
             {homeNewsItems(news).map((item) => (
               <article

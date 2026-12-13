@@ -1121,7 +1121,13 @@ test('Renewal: still hero and a clear distinction between sweets and mochi order
 test('New Year: the initial HTML connects seasonal search, quantity examples, gifts and shipping', async (context) => {
   if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
   const { winterShippingNewsId } = await import('../lib/home-news.ts');
-  const { setLineup } = await import('../data/catalog.ts');
+  const { setLineup, slicesPerBag, fixedSetVariants, products } =
+    await import('../data/catalog.ts');
+  assert.equal(slicesPerBag, 4);
+  assert.equal(products.length, 6);
+  for (const p of products) assert.equal(p.content, `200g（${slicesPerBag}枚）`);
+  for (const v of fixedSetVariants)
+    assert.equal(v.content, `200g（${slicesPerBag}枚入り）× ${v.bags}袋`);
   const htmlAt = async (path: string) =>
     (await fetch(localOrigin + path, { headers: productionHeaders() })).text();
   const path = '/new-year-mochi';
@@ -1129,6 +1135,11 @@ test('New Year: the initial HTML connects seasonal search, quantity examples, gi
   const visible = withoutScripts(html).replace(/<!--.*?-->/g, '');
   assert.equal((visible.match(/<h1\b/g) ?? []).length, 1);
   assert.match(visible, /4人 × 1枚 × 3回で12枚/);
+  assert.match(visible, /冷凍便で届いた食べ比べセットは、真空パック/);
+  assert.ok(!visible.includes('href="/news#' + winterShippingNewsId + '"'));
+  const newsBody = withoutScripts(await htmlAt('/news'));
+  assert.ok(newsBody.includes('id="' + winterShippingNewsId + '"'));
+  assert.ok(newsBody.includes('年内発送分のご注文受付'));
   for (const s of setLineup) {
     assert.ok(visible.includes(s.homePrice));
     assert.ok(visible.includes(s.gift.price));
@@ -1141,7 +1152,7 @@ test('New Year: the initial HTML connects seasonal search, quantity examples, gi
     '/gift',
     '/recipes/kombu-mochi-ozoni-fu',
     '/recipes/mochi-yakikata#frozen',
-    '/news#' + winterShippingNewsId,
+    '/news',
   ]) {
     assert.ok(visible.includes('href="' + target + '"'), target);
     const [route, id] = target.split('#');
@@ -1151,7 +1162,7 @@ test('New Year: the initial HTML connects seasonal search, quantity examples, gi
   for (const origin of ['/', '/products', '/recipes/mochi-yakikata', '/recipes/isobeyaki']) {
     const body = withoutScripts(await htmlAt(origin));
     assert.ok(body.includes('href="' + path + '"'), origin);
-    if (origin === '/') assert.ok(body.includes('href="/news#' + winterShippingNewsId + '"'));
+    if (origin === '/') assert.ok(!body.includes('href="/news#' + winterShippingNewsId + '"'));
   }
   assert.match(html, /max-image-preview:large/);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(

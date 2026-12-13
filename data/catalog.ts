@@ -400,6 +400,7 @@ export const catalog = [...products, ...catalogSets] as const;
 export const sixFlavorGift = catalogSets[0];
 
 /** Human確定仕様（2026-10-04）。新8商品の購入先はHuman確認済みの個別URL。 */
+export const slicesPerBag = 4;
 export const setLineup = [
   { bags: 6, quantityPerFlavor: 1, homePrice: '2,640円（税込）', gift: catalogSets[0] },
   { bags: 12, quantityPerFlavor: 2, homePrice: '5,280円（税込）', gift: catalogSets[2] },
@@ -427,7 +428,7 @@ export const fixedSetVariants = setLineup.flatMap((set) =>
         delivery,
         purpose,
         price: purpose === 'ご自宅用' ? set.homePrice : set.gift.price,
-        content: `200g（4枚入り）× ${set.bags}袋`,
+        content: `200g（${slicesPerBag}枚入り）× ${set.bags}袋`,
         packaging:
           purpose === 'ご自宅用' ? 'ギフト箱なし・配送用段ボール' : '贈りもの用ギフト箱・熨斗対応',
         image: purpose === 'ご自宅用' ? '/images/latest-six-flavors-light.webp' : set.gift.image,

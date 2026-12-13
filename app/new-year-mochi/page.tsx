@@ -3,8 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { WinterNotice } from '@/components/WinterNotice';
-import { frozenStorageNote, setLineup } from '@/data/catalog';
-import { news } from '@/data/news';
+import { frozenStorageNote, setLineup, slicesPerBag, products } from '@/data/catalog';
 import { site } from '@/data/site';
 import { winterShippingNewsId } from '@/lib/home-news';
 import { absoluteUrl, breadcrumbJsonLd, pageOpenGraph } from '@/lib/seo';
@@ -17,7 +16,6 @@ const image = '/images/web-plain-yakimochi.webp';
 const imageAlt = '小皿の醤油とともに器に盛った山田もち店の切り餅';
 const heading = 'font-serifjp text-2xl leading-relaxed tracking-[0.06em] md:text-3xl';
 const link = 'text-green underline decoration-green/50 underline-offset-[6px] hover:text-brown';
-const winterNews = news.find((item) => item.id === winterShippingNewsId);
 const examples = [2, 4, 6];
 
 export const metadata: Metadata = {
@@ -57,9 +55,9 @@ export default function NewYearMochiPage() {
               お正月のお餅の選び方
             </h1>
             <p className="mt-6 leading-8 text-sumi/80">
-              いつものお雑煮には、だしの味を引き立てる白もちを。二日目の朝は、焼いた昆布餅に薄めの鰹だしを注いでみませんか。どちらも、飛騨高山の田んぼで私たちが育てたもち米「たかやまもち」で作っています。
+              いつものお雑煮には、だしの味を引き立てる白もちを。二日目の朝は、焼いた昆布餅に薄めの鰹だしを注いでみませんか。山田もち店の白もちは、飛騨高山で私たちが育てたもち米「たかやまもち」だけで作っています。
             </p>
-            <nav aria-label="お正月のお餅の選び方" className="mt-5 flex flex-wrap gap-x-5 text-sm">
+            <nav aria-label="目次" className="mt-5 flex flex-wrap gap-x-5 text-sm">
               {[
                 ['ozoni', '味を選ぶ'],
                 ['amount', '枚数を計算する'],
@@ -103,7 +101,7 @@ export default function NewYearMochiPage() {
                   </Link>
                 </dt>
                 <dd className="mt-2">
-                  昆布と塩を練り込んだ切り餅です。お餅からも旨みと塩気が出るので、鰹だしは薄めに。ひと椀で合わせだしのような味わいになります。
+                  昆布と塩を練り込んだ切り餅です。昆布の旨みを楽しめるよう、鰹だしは薄めに。ひと椀で合わせだしのような味わいになります。
                 </dd>
               </div>
             </dl>
@@ -115,11 +113,12 @@ export default function NewYearMochiPage() {
             <h2 className={heading}>三が日のお餅は何袋必要ですか？</h2>
             <p className="mt-5">
               人数に、ひとりが一度に食べる枚数と食べる回数を掛けます。たとえば4人で元日から3日まで毎朝1枚ずつ食べるなら、4人
-              × 1枚 × 3回で12枚。山田もち店の4枚入りなら3袋です。
+              × 1枚 × 3回で12枚。山田もち店の{slicesPerBag}枚入りなら{Math.ceil(12 / slicesPerBag)}
+              袋です。
             </p>
             <table className="my-6 w-full text-center text-sm tabular-nums md:text-base">
               <caption className="pb-3 text-left text-sm">
-                三が日の朝にひとり1枚ずつ食べる場合（1袋200g・4枚入り）
+                三が日の朝にひとり1枚ずつ食べる場合（1袋200g・{slicesPerBag}枚入り）
               </caption>
               <thead className="bg-[#ede7dc]">
                 <tr>
@@ -137,7 +136,7 @@ export default function NewYearMochiPage() {
                       {n}人
                     </th>
                     <td>{n * 3}枚</td>
-                    <td>{Math.ceil((n * 3) / 4)}袋</td>
+                    <td>{Math.ceil((n * 3) / slicesPerBag)}袋</td>
                   </tr>
                 ))}
               </tbody>
@@ -152,13 +151,14 @@ export default function NewYearMochiPage() {
             <div className="mt-6 bg-[#f1ece3] px-5 py-6 md:px-8">
               <h3 className="font-serifjp text-xl">切り餅6種類の食べ比べセット</h3>
               <p className="mt-3 text-sm">
-                プレーン、草餅、三色豆餅、たまり餅、昆布餅、黒ごま海老餅を各1袋または各2袋ずつ詰め合わせます。
+                {products.map((product) => product.name).join('、')}
+                を各1袋または各2袋ずつ詰め合わせます。
               </p>
               <ul className="my-4 space-y-2 border-y border-sumi/15 py-4 text-sm">
                 {setLineup.map((s) => (
                   <li key={s.bags}>
                     <strong>
-                      {s.bags}袋・計{s.bags * 4}枚
+                      {s.bags}袋・計{s.bags * slicesPerBag}枚
                     </strong>
                     　ご自宅用 {s.homePrice} ／ 贈りもの用 {s.gift.price}
                   </li>
@@ -180,19 +180,14 @@ export default function NewYearMochiPage() {
             <p className="mt-5">
               山田もち店の常温の切り餅は、製造日から8日が賞味期限です。お正月まで日数があるときは、冷凍便の食べ比べセットがおすすめです。
             </p>
-            <p className="mt-3">{frozenStorageNote}</p>
+            <p className="mt-3">冷凍便で届いた食べ比べセットは、{frozenStorageNote}</p>
             <p className="my-5">
               年末年始は通常と発送日程が異なります。年内発送分の受付締切は、年内の到着を保証するものではありません。
               <Link className={link} href="/news">
                 お知らせ一覧で該当する年の発送予定をご確認ください。
               </Link>
             </p>
-            <WinterNotice />
-            {winterNews && (
-              <Link className={link} href={'/news#' + winterNews.id}>
-                {winterNews.title}
-              </Link>
-            )}
+            <WinterNotice detailHref={`/news#${winterShippingNewsId}`} />
           </section>
           <section className="mt-12 border-t border-sumi/20 pt-10">
             <h2 className={heading}>お正月に余ったお餅の楽しみ方</h2>

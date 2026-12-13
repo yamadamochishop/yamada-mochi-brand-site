@@ -47,9 +47,9 @@ export default function MarketPage() {
           <div>
             <p className="mb-6 text-xs tracking-brand text-brown/85">MORNING MARKET</p>
             <h1 className="font-serifjp text-4xl leading-relaxed tracking-[0.14em] md:text-6xl">
-              飛騨高山の
+              飛騨高山を感じる、
               <br />
-              陣屋前朝市
+              朝の場所。
             </h1>
             <p className="mt-8 leading-9 text-sumi/70">
               山田もち店の原点は、飛騨高山・陣屋前朝市です。約50年、旅の途中に立ち寄る方や地域の方を迎えながら、お餅を届けてきました。朝市での出会いや会話は、商品づくりや贈り物を考えるきっかけになっています。
