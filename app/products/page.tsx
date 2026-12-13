@@ -14,13 +14,13 @@ import { nekoposListNote } from '@/lib/shipping';
 import { breadcrumbJsonLd, pageOpenGraph, productListJsonLd, setListJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: '商品一覧｜飛騨高山の切り餅・通販',
+  title: '飛騨高山の切り餅通販｜単品6種類と食べ比べセット',
   description:
-    '飛騨高山の定番切り餅6種類と6袋・12袋の食べ比べセット。ご自宅用・贈りもの用、常温便・冷凍便をお選びいただけます。',
+    '自家栽培のもち米「たかやまもち」を使った白もち・草餅・三色豆餅など6種類の単品と、6袋・12袋の食べ比べセット。ご自宅用・贈りもの用、常温便・冷凍便をお選びいただけます。',
   openGraph: pageOpenGraph({
-    title: '商品一覧｜飛騨高山の切り餅・通販｜山田もち店',
+    title: '飛騨高山の切り餅通販｜単品6種類と食べ比べセット｜山田もち店',
     description:
-      '飛騨高山の定番切り餅6種類と6袋・12袋の食べ比べセット。ご自宅用・贈りもの用、常温便・冷凍便をお選びいただけます。',
+      '自家栽培のもち米「たかやまもち」を使った白もち・草餅・三色豆餅など6種類の単品と、6袋・12袋の食べ比べセット。ご自宅用・贈りもの用、常温便・冷凍便をお選びいただけます。',
     path: '/products',
     image: '/images/latest-six-flavors-light.webp',
     imageAlt: '山田もち店の切り餅6種類を一列に並べた商品一覧',
@@ -91,6 +91,15 @@ export default function ProductsPage() {
           title="6種類を楽しむセット商品"
           lead="ご自宅の食卓にも、大切な方への贈りものにも。包装と配送方法をお選びいただけます。"
         />
+        <p className="mb-8 text-center text-sm leading-8">
+          <Link
+            href="/new-year-mochi"
+            prefetch={false}
+            className="text-green underline underline-offset-8"
+          >
+            お正月の切り餅は何袋？ 人数別の目安と保存方法
+          </Link>
+        </p>
         <SetDeliveryCompare />
         <SetLineup />
         <div id="delivery">

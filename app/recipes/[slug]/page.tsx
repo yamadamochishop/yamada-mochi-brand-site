@@ -627,6 +627,19 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
         </article>
       </section>
 
+      {['mochi-yakikata', 'isobeyaki', 'kombu-mochi-ozoni-fu', 'yomogi-mochi-zenzai'].includes(
+        recipe.slug,
+      ) ? (
+        <aside aria-label="お正月の食卓" className="ym-container pb-12 text-center">
+          <Link
+            href="/new-year-mochi"
+            prefetch={false}
+            className="inline-block font-serifjp leading-8 text-green underline underline-offset-8"
+          >
+            お雑煮に合う切り餅の選び方と、三が日の枚数の目安
+          </Link>
+        </aside>
+      ) : null}
       {recipe.brandNote ? relatedSection : ctaSection}
       {recipe.brandNote ? (
         <section

@@ -36,14 +36,14 @@ export const faqs: Faq[] = [
     a: `${nekoposShippingDetail}${takkyubinShippingDetail}冷凍便のセット商品は別の配送方法です。冷凍便の送料はBASEの商品ページ・購入画面でご確認ください。${separateShippingNote}`,
   },
   {
-    q: '賞味期限を教えてください。',
+    q: '山田もち店の切り餅の賞味期限はどのくらいですか？',
     a: '常温のお餅は製造日より8日です。冷凍保存の目安は約3か月です。',
   },
   {
     q: '常温便と冷凍便の違いは？',
     a: `6種類食べ比べセットは常温便・冷凍便をご用意しています。常温便は製造後、常温で発送します。${frozenDispatchNote}用途に応じてお選びください。冷凍便は好きなタイミングで食べたい方にも便利です。`,
   },
-  { q: '冷凍保存はできますか？', a: frozenStorageNote },
+  { q: '切り餅は真空パックのまま冷凍保存できますか？', a: frozenStorageNote },
   {
     q: '常温商品と冷凍商品を一緒に注文できますか？',
     a: `同時にご注文いただけます。${separateShippingNote}`,

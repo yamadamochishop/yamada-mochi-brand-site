@@ -5,16 +5,16 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { JsonLd } from '@/components/JsonLd';
 import { WinterNotice } from '@/components/WinterNotice';
 import { faqs } from '@/data/faqs';
-import { faqPageJsonLd, pageOpenGraph } from '@/lib/seo';
+import { faqPageJsonLd, breadcrumbJsonLd, pageOpenGraph } from '@/lib/seo';
 
 const description =
   '山田もち店の切り餅とギフトセットについて、内容・価格・常温便と冷凍便・別便送料・賞味期限、冷凍保存と焼き方をご案内します。';
 
 export const metadata: Metadata = {
-  title: 'よくある質問',
+  title: '切り餅の賞味期限・冷凍保存・送料｜よくある質問',
   description,
   openGraph: pageOpenGraph({
-    title: 'よくある質問｜山田もち店',
+    title: '切り餅の賞味期限・冷凍保存・送料｜よくある質問｜山田もち店',
     description,
     path: '/faq',
   }),
@@ -26,9 +26,15 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <main className="ym-page">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'ホーム', path: '/' },
+          { name: 'よくある質問', path: '/faq' },
+        ])}
+      />
       <JsonLd data={faqPageJsonLd(faqs)} />
       <section className="ym-container py-20 md:py-28">
-        <SectionHeading eyebrow="FAQ" title="よくあるご質問" as="h1" />
+        <SectionHeading eyebrow="FAQ" title="切り餅のよくあるご質問" as="h1" />
         <div className="mx-auto mt-16 max-w-3xl space-y-4">
           <WinterNotice headingLevel={2} />
           {faqs.map((faq) => (

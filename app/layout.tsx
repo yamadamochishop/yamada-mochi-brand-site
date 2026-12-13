@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   robots: {
     index: site.isIndexable,
     follow: site.isIndexable,
+    ...(site.isIndexable ? { 'max-image-preview': 'large' as const } : {}),
   },
   openGraph: {
     title: '山田もち店｜思い出に残るお餅を。',
@@ -45,9 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '山田もち店｜思い出に残るお餅を。',
-    description: site.description,
-    images: ['/images/og-yamada-mochi.webp'],
+    // 各ページのタイトル・説明・画像は対応する Open Graph から継承する。
   },
 };
 

@@ -10,6 +10,7 @@ export const staticIndexablePaths = [
   '/seasonal',
   '/honoka',
   '/gift',
+  '/new-year-mochi',
   '/recipes',
   '/market',
   '/news',

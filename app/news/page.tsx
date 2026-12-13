@@ -2,14 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SectionHeading } from '@/components/SectionHeading';
 import { news } from '@/data/news';
-import { pageOpenGraph } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbJsonLd, pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'お知らせ',
-  description: '山田もち店からのお知らせを掲載します。',
+  title: '切り餅の発送・年末年始のご案内とお知らせ',
+  description:
+    '飛騨高山の山田もち店から、切り餅の通販に関する年末年始の注文締切・発送予定、季節商品の販売や朝市のお知らせをお届けします。',
   openGraph: pageOpenGraph({
-    title: 'お知らせ｜山田もち店',
-    description: '山田もち店からのお知らせを掲載します。',
+    title: '切り餅の発送・年末年始のご案内とお知らせ｜山田もち店',
+    description:
+      '飛騨高山の山田もち店から、切り餅の通販に関する年末年始の注文締切・発送予定、季節商品の販売や朝市のお知らせをお届けします。',
     path: '/news',
   }),
   alternates: {
@@ -20,6 +23,12 @@ export const metadata: Metadata = {
 export default function NewsPage() {
   return (
     <main className="ym-page">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'ホーム', path: '/' },
+          { name: 'お知らせ', path: '/news' },
+        ])}
+      />
       <section className="ym-container py-20 md:py-28">
         <SectionHeading eyebrow="NEWS" title="お知らせ" as="h1" />
         <div className="mx-auto mt-16 max-w-3xl divide-y divide-sumi/10 border-y border-sumi/10">
