@@ -11,9 +11,9 @@ import { breadcrumbJsonLd, pageOpenGraph } from '@/lib/seo';
 
 import styles from './honoka.module.css';
 
-const title = `${honokaName}（ほのか）｜飛騨高山の紅玉アップルパイと玄米粉のクッキーサンド`;
+const title = `${honokaName}｜飛騨高山の紅玉アップルパイと試作中のクッキーサンド`;
 const shareImage = honokaSlides[0];
-const description = `飛騨高山・陣屋前朝市のりんご農家さんとの会話から生まれた、紅玉を皮ごと煮込んだアップルパイ。山田もち店の「${honokaName}」で、試作中の玄米粉のクッキーサンドや朝市限定のフルーツ大福もご紹介します。${honokaNotice}`;
+const description = `飛騨高山・山田もち店の「${honokaName}（ほのか）」。${honokaNotice}陣屋前朝市のりんご農家さんとの会話から生まれた、紅玉を皮ごと煮込んだアップルパイと、試作中の玄米粉のクッキーサンド、朝市限定のフルーツ大福をご紹介します。`;
 
 export const metadata: Metadata = {
   title,

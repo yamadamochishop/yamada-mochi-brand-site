@@ -1119,12 +1119,12 @@ test('Sweets: local search, product links, and preparation status agree', async 
   const html = withoutScripts(honoka);
   assert.match(
     html,
-    /<title>穂ノ菓[^<]*飛騨高山[^<]*紅玉アップルパイ[^<]*玄米粉のクッキーサンド｜山田もち店</u,
+    /<title>穂ノ菓[^<]*飛騨高山[^<]*紅玉アップルパイ[^<]*試作中のクッキーサンド｜山田もち店</u,
   );
-  assert.match(
-    html,
-    /name="description" content="[^"]*試作中[^"]*オンライン販売は、現在準備中です。"/u,
-  );
+  const honokaDescription = html.match(/name="description" content="([^"]*)"/u)?.[1] ?? '';
+  const noticeAt = honokaDescription.indexOf('オンライン販売は、現在準備中です。');
+  assert.ok(noticeAt >= 0 && noticeAt < honokaDescription.length / 2);
+  assert.match(honokaDescription, /試作中の玄米粉のクッキーサンド/u);
   assert.match(html, /property="og:image" content="[^"]*honoka-apple-pie-cut.webp"/u);
   const schemas = Array.from(
     honoka.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
