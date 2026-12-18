@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight, ShoppingBag, Wheat } from 'lucide-react';
 import { TrackedBaseLink } from '@/components/TrackedBaseLink';
 import { ScrollHero } from '@/components/ScrollHero';
-import { honokaName, honokaNotice, honokaSweets } from '@/data/honoka';
+import { honokaName, honokaNotice, honokaSlides, honokaSweets } from '@/data/honoka';
 import { site } from '@/data/site';
 import { pageOpenGraph } from '@/lib/seo';
 
@@ -28,21 +28,9 @@ export const metadata: Metadata = {
 };
 
 export default function HonokaPage() {
-  const sweets = honokaSweets;
-  const cookie = sweets.find((sweet) => sweet.slug === 'cookie-sandwich')!;
-  const applePie = sweets.find((sweet) => sweet.slug === 'apple-pie')!;
-
   return (
     <main className={styles.page}>
-      <ScrollHero
-        variant="honoka"
-        next="#sweets"
-        slides={[
-          applePie.photo,
-          { src: '/images/shop-strawberry-daifuku-cut.jpg', alt: '苺大福の断面' },
-          cookie.photo,
-        ]}
-      >
+      <ScrollHero variant="honoka" next="#sweets" slides={honokaSlides}>
         <div className={styles.heroCopy}>
           <h1 className={styles.brand}>
             {honokaName} <span>HONOKA</span>
@@ -68,7 +56,7 @@ export default function HonokaPage() {
           お菓子のご紹介
         </h2>
         <div>
-          {sweets.map((sweet) => (
+          {honokaSweets.map((sweet) => (
             <article key={sweet.slug} className={styles.product}>
               <figure className={styles.productPhoto}>
                 <Image
@@ -78,8 +66,8 @@ export default function HonokaPage() {
                   sizes="(min-width: 768px) 55vw, 90vw"
                   className="object-cover"
                 />
-                {sweet.photo.concept && (
-                  <figcaption className={styles.photoLabel}>商品イメージ（AI生成）</figcaption>
+                {sweet.photo.caption && (
+                  <figcaption className={styles.photoLabel}>{sweet.photo.caption}</figcaption>
                 )}
               </figure>
               <div>

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import styles from './ScrollHero.module.css';
 
-type Slide = { src: string; alt: string; concept?: boolean };
+type Slide = { src: string; alt: string; caption?: string };
 
 export function ScrollHero({
   slides,
@@ -87,7 +87,7 @@ export function ScrollHero({
     >
       <div ref={stage} className={styles.stage}>
         <div className={styles.art}>
-          {slides.map(({ src, alt, concept }, i) =>
+          {slides.map(({ src, alt, caption }, i) =>
             i === 0 || started ? (
               <figure
                 key={src}
@@ -112,7 +112,7 @@ export function ScrollHero({
                       : () => setLoaded((prev) => (prev.includes(i) ? prev : [...prev, i]))
                   }
                 />
-                {concept && <figcaption>商品イメージ（AI生成）</figcaption>}
+                {caption && <figcaption>{caption}</figcaption>}
               </figure>
             ) : null,
           )}
