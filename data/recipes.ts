@@ -811,14 +811,14 @@ export const recipes: RecipeRecord[] = [
     slug: 'milk-butter-mochi',
     title: '切り餅のミルクバター餅',
     description:
-      '白餅を牛乳と一緒に電子レンジでやわらかくし、砂糖とバターを練り込みます。切り餅で手軽に作れる、甘いバター餅です。',
+      '白餅を牛乳と一緒に電子レンジでやわらかくし、砂糖とバターを練り込みます。切り餅で作る、甘いバター餅です。',
     category: 'mochi',
     tags: ['電子レンジ', 'バター', 'おやつ'],
     ingredients: [
       { name: 'プレーン（白餅）', amount: '100g' },
       { name: '牛乳', amount: '25g' },
       // 試作ではバター8gと12gを比べて決める。
-      { name: '無塩バター', amount: '10g' },
+      { name: '無塩バター', amount: '10g', note: '〔分量は試作後に記入〕' },
       { name: '砂糖', amount: '12g' },
       { name: '塩', amount: 'ひとつまみ' },
     ],
@@ -866,7 +866,7 @@ export const recipes: RecipeRecord[] = [
       { name: 'きのこ', amount: '40g', note: '加熱したもの' },
       { name: 'チーズ', amount: '25g' },
       // 試作では味噌あり・なしを比べる。
-      { name: '味噌', amount: '3g' },
+      { name: '味噌', amount: '3g', note: '〔使うかどうかと分量は試作後に記入〕' },
     ],
     steps: [
       {
