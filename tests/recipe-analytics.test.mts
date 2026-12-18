@@ -42,6 +42,25 @@ test('YM-012: each recipe tracking call sends one event with exact parameters', 
       ],
     ]);
     events.length = 0;
+    trackRecipeInternalClick({
+      recipeSlug: 'mochi-yakikata',
+      linkType: 'products_list',
+      targetPath: '/products#sets',
+      placement: 'variation_frozen',
+    });
+    assert.deepEqual(events, [
+      [
+        'event',
+        'recipe_internal_click',
+        {
+          recipe_slug: 'mochi-yakikata',
+          link_type: 'products_list',
+          target_path: '/products#sets',
+          placement: 'variation_frozen',
+        },
+      ],
+    ]);
+    events.length = 0;
     trackRecipeSectionNav('isobeyaki', 'arrange-butter');
     assert.deepEqual(events, [
       ['event', 'recipe_section_nav', { recipe_slug: 'isobeyaki', section_id: 'arrange-butter' }],
