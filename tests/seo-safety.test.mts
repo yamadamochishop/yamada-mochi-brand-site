@@ -1116,7 +1116,8 @@ test('Renewal: still hero and a clear distinction between sweets and mochi order
   assert.match(sweets, /href="#story"/);
   assert.match(sweets, /id="story"[\s\S]*チャーハン[\s\S]*id="sweets"[\s\S]*紅玉[\s\S]*玄米粉/);
   assert.match(sweets, /商品化に向けて準備中です。/);
-  assert.equal((sweets.match(/商品イメージ（AI加工）/g) ?? []).length, 3);
+  assert.doesNotMatch(sweets, /商品イメージ|AI加工|AI生成|AIイメージ/);
+  assert.match(sweets, /料理人時代と、飛騨高山でパイを焼く三代目/);
   assert.doesNotMatch(sweets, /-concept\.webp/);
   const { honokaSlides, honokaSweets } = await import('../data/honoka.ts');
   for (const photo of [...honokaSlides, ...honokaSweets.map((sweet) => sweet.photo)]) {

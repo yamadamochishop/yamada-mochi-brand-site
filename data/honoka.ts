@@ -1,11 +1,8 @@
 export const honokaName = '穂ノ菓';
 
-const editedPhotoCaption = '商品イメージ（AI加工）';
-
 const applePieCut = {
   src: '/images/honoka-apple-pie-cut.webp',
   alt: '皮ごと煮た紅玉の赤いフィリングがのぞくアップルパイの断面',
-  caption: editedPhotoCaption,
 };
 
 export const honokaSlides = [
@@ -35,7 +32,6 @@ export const honokaSweets: HonokaSweet[] = [
     photo: {
       src: '/images/honoka-apple-pie.webp',
       alt: 'こんがり焼けた生地の切れ目からりんごがのぞくアップルパイ',
-      caption: editedPhotoCaption,
     },
     detailPhoto: applePieCut,
     headline: '朝市を歩きながら、片手でひとつ。',
@@ -52,7 +48,6 @@ export const honokaSweets: HonokaSweet[] = [
     photo: {
       src: '/images/honoka-cookie-sandwich.webp',
       alt: '朱色の皿に載せた、白いレアチーズクリームを挟んだクッキーサンド',
-      caption: editedPhotoCaption,
     },
     headline: 'お米から、贈りたくなるお菓子を。',
     story: [
