@@ -337,6 +337,15 @@ const publishedRecipeIds = [
   'mochi-ebi-ajillo',
 ];
 
+// 試作前の下書き。公開するときは publishedRecipeIds へ移す。
+const draftRecipeIds = [
+  'milk-butter-mochi',
+  'miso-cream-mochi-gratin',
+  'kombu-mochi-kinchaku',
+  'yomogi-mochi-kinako',
+  'tamari-mochi-okaki',
+];
+
 test('Recipe: mochi-yakikata keeps the toaster method as the only structured-data instructions', () => {
   const yakikata = contentModel.recipes.find((recipe) => recipe.id === 'mochi-yakikata');
   assert.ok(yakikata);
@@ -378,15 +387,19 @@ test('Recipe: mochi-yakikata keeps the toaster method as the only structured-dat
   );
 });
 
-test('Recipe: the thirteen existing recipe records stay valid', () => {
-  assert.equal(contentModel.recipes.length, 13, 'recipe count changed without updating this test');
+test('Recipe: the thirteen published and five draft recipe records stay valid', () => {
+  assert.equal(contentModel.recipes.length, 18, 'recipe count changed without updating this test');
   assert.deepEqual(
     contentModel.recipes.map((recipe) => recipe.id),
-    publishedRecipeIds,
+    [...publishedRecipeIds, ...draftRecipeIds],
   );
   for (const recipe of contentModel.recipes) {
     assert.equal(recipe.slug, recipe.id, `recipe "${recipe.id}" slug must match id`);
-    assert.equal(recipe.status, 'published');
+    assert.equal(
+      recipe.status,
+      draftRecipeIds.includes(recipe.id) ? 'draft' : 'published',
+      `recipe "${recipe.id}" status`,
+    );
     assert.equal(recipe.seo?.canonicalPath, `/recipes/${recipe.slug}`);
   }
   assert.deepEqual(validateContentModel(contentModel), []);
@@ -766,7 +779,7 @@ test('Recipe: popularity, difficulty, tags, and dates are validated (YM-009)', (
 });
 
 test('Recipe: every published recipe carries tags and publishedAt for search and sorting', () => {
-  for (const recipe of contentModel.recipes) {
+  for (const recipe of contentModel.recipes.filter((item) => item.status === 'published')) {
     assert.ok(recipe.tags && recipe.tags.length > 0, `${recipe.slug}: tags`);
     assert.ok(recipe.publishedAt, `${recipe.slug}: publishedAt`);
     // 未確認の値は入れない（YM-007 / YM-008A の方針を維持）。

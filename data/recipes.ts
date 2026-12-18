@@ -799,4 +799,226 @@ export const recipes: RecipeRecord[] = [
       canonicalPath: '/recipes/mochi-ebi-ajillo',
     },
   },
+  // ---------------------------------------------------------------------------
+  // 下書き（試作前）。2026-12-18 の切り餅レシピ5案・試作シートから作成。
+  // 〔試作後に記入〕の箇所は、実際に作った配合・加熱条件で置き換える。
+  // 公開するときは、印をすべて消し、試作者（author）と公開日（publishedAt）を入れてから
+  // status を 'published' にする（印が残ったまま公開するとテストが失敗する）。
+  // 写真は生成AIで作らず、実写を撮るまで mainImage を設定しない。
+  // ---------------------------------------------------------------------------
+  {
+    id: 'milk-butter-mochi',
+    slug: 'milk-butter-mochi',
+    title: '切り餅のミルクバター餅',
+    description:
+      '白餅を牛乳と一緒に電子レンジでやわらかくし、砂糖とバターを練り込みます。切り餅で手軽に作れる、甘いバター餅です。',
+    category: 'mochi',
+    tags: ['電子レンジ', 'バター', 'おやつ'],
+    ingredients: [
+      { name: 'プレーン（白餅）', amount: '100g' },
+      { name: '牛乳', amount: '25g' },
+      // 試作ではバター8gと12gを比べて決める。
+      { name: '無塩バター', amount: '10g' },
+      { name: '砂糖', amount: '12g' },
+      { name: '塩', amount: 'ひとつまみ' },
+    ],
+    steps: [
+      {
+        position: 1,
+        instruction: '白餅を小さく切り、牛乳と一緒に深めの耐熱容器に入れます。',
+      },
+      {
+        position: 2,
+        instruction:
+          '電子レンジで〔試作後に記入〕ずつ加熱し、そのつど全体を混ぜます。お餅がふくらむので、様子を見ながら加熱してください。',
+      },
+      {
+        position: 3,
+        instruction:
+          'お餅が全体にやわらかくなったら、砂糖・塩・バターを加え、なめらかになるまで練り混ぜます。',
+      },
+      {
+        position: 4,
+        instruction: '食べやすい大きさに分けます。〔冷めたときの食感は試作後に記入〕',
+      },
+    ],
+    cautions: ['加熱した直後のお餅と容器はとても熱くなります。やけどに注意してください。'],
+    relatedProductIds: ['plain'],
+    status: 'draft',
+    seo: {
+      title: '切り餅で作るバター餅｜電子レンジで作る甘いミルクバター餅',
+      description:
+        '白餅と牛乳を電子レンジでやわらかくし、砂糖とバターを練り込む甘いバター餅のレシピ。飛騨高山・山田もち店の切り餅で作るおやつです。',
+      canonicalPath: '/recipes/milk-butter-mochi',
+    },
+  },
+  {
+    id: 'miso-cream-mochi-gratin',
+    slug: 'miso-cream-mochi-gratin',
+    title: '味噌クリームの切り餅グラタン',
+    description:
+      '焼いた白餅ときのこに、味噌を溶かしたホワイトソースをかけ、チーズをのせて焼きます。余ったお餅で作れる、夕食向きのグラタンです。',
+    category: 'mochi',
+    tags: ['チーズ', 'きのこ', '味噌'],
+    ingredients: [
+      { name: 'プレーン（白餅）', amount: '100g' },
+      { name: 'ホワイトソース', amount: '120g' },
+      { name: 'きのこ', amount: '40g', note: '加熱したもの' },
+      { name: 'チーズ', amount: '25g' },
+      // 試作では味噌あり・なしを比べる。
+      { name: '味噌', amount: '3g' },
+    ],
+    steps: [
+      {
+        position: 1,
+        instruction: '白餅を小さく切り、やわらかくなるまで焼きます。〔焼き方・時間は試作後に記入〕',
+      },
+      { position: 2, instruction: 'ホワイトソースを温め、味噌を溶かし入れます。' },
+      {
+        position: 3,
+        instruction: '耐熱皿にお餅ときのこを入れ、味噌ホワイトソースをかけます。',
+      },
+      {
+        position: 4,
+        instruction:
+          'チーズをのせ、焼き色がつくまで焼きます。〔加熱条件は試作後に記入〕お餅の中心までやわらかくなっていることを確かめてください。',
+      },
+    ],
+    relatedProductIds: ['plain'],
+    status: 'draft',
+    seo: {
+      title: '餅グラタンの作り方｜味噌ホワイトソースの切り餅グラタン',
+      description:
+        '余った切り餅で作る、味噌を溶かしたホワイトソースときのこのグラタン。飛騨高山・山田もち店の白餅で作る夕食向きのアレンジです。',
+      canonicalPath: '/recipes/miso-cream-mochi-gratin',
+    },
+  },
+  {
+    id: 'kombu-mochi-kinchaku',
+    slug: 'kombu-mochi-kinchaku',
+    title: '昆布餅のだし餅巾着',
+    description: '昆布餅を油揚げに詰めて、だしで弱火で煮ます。おでんや煮物に加えられる餅巾着です。',
+    category: 'mochi',
+    tags: ['だし', 'おでん', '煮物'],
+    ingredients: [
+      { name: '昆布餅', amount: '80g' },
+      { name: '油揚げ', amount: '2枚' },
+      { name: 'だし', amount: '250g' },
+      { name: 'しょうゆ', amount: '10g' },
+      { name: 'みりん', amount: '10g' },
+    ],
+    steps: [
+      { position: 1, instruction: '油揚げを半分に切り、袋状に開きます。' },
+      {
+        position: 2,
+        instruction: '昆布餅を4等分して油揚げに詰め、口を楊枝などで留めます。',
+      },
+      {
+        position: 3,
+        instruction:
+          '鍋にだし・しょうゆ・みりんを入れて温め、餅巾着を入れて弱火で煮ます。〔煮る時間は試作後に記入〕',
+      },
+      {
+        position: 4,
+        instruction:
+          'お餅が中心までやわらかくなったら完成です。楊枝を使った場合は、食べる前に必ず外してください。',
+      },
+    ],
+    variations: [
+      {
+        title: '白餅で作る',
+        text: '同じ作り方で、白餅でも作れます。〔昆布餅との味の違いは試作後に記入〕',
+        productId: 'plain',
+      },
+    ],
+    relatedProductIds: ['kombu'],
+    status: 'draft',
+    seo: {
+      title: '餅巾着の作り方｜切り餅と油揚げで作るだし餅巾着',
+      description:
+        '切り餅を油揚げに詰め、だしで煮る餅巾着のレシピ。おでんや煮物にも使えます。飛騨高山・山田もち店の昆布餅で作ります。',
+      canonicalPath: '/recipes/kombu-mochi-kinchaku',
+    },
+  },
+  {
+    id: 'yomogi-mochi-kinako',
+    slug: 'yomogi-mochi-kinako',
+    title: '草餅のきなこ餅',
+    description:
+      'ゆでてやわらかくした草餅に、砂糖と塩を合わせたきなこをからめます。切り餅ですぐに作れるおやつです。',
+    category: 'mochi',
+    tags: ['きなこ', 'おやつ'],
+    ingredients: [
+      { name: '草餅', amount: '100g' },
+      { name: 'きなこ', amount: '12g' },
+      { name: '砂糖', amount: '8g' },
+      { name: '塩', amount: '少々' },
+    ],
+    steps: [
+      {
+        position: 1,
+        instruction:
+          '鍋に湯を沸かし、草餅を中心までやわらかくなるまでゆでます。〔ゆで時間は試作後に記入〕',
+      },
+      { position: 2, instruction: 'きなこ・砂糖・塩を混ぜ合わせます。' },
+      {
+        position: 3,
+        instruction: '草餅の湯をよく切り、きなこをからめて、すぐにいただきます。',
+      },
+    ],
+    variations: [
+      {
+        title: '白餅で作る',
+        text: '同じ作り方で、白餅でも作れます。〔草餅との甘さの違いは試作後に記入〕',
+        productId: 'plain',
+      },
+    ],
+    relatedProductIds: ['yomogi'],
+    status: 'draft',
+    seo: {
+      title: 'きなこ餅の作り方｜切り餅で作る草餅のきなこ餅',
+      description:
+        '草餅をゆでてやわらかくし、砂糖と塩を合わせたきなこをからめるだけ。飛騨高山・山田もち店の切り餅で作るおやつのレシピです。',
+      canonicalPath: '/recipes/yomogi-mochi-kinako',
+    },
+  },
+  {
+    id: 'tamari-mochi-okaki',
+    slug: 'tamari-mochi-okaki',
+    title: 'たまり餅の焼きおかき',
+    description:
+      'たまり餅を切りそろえてオーブンで焼く、揚げないおかきです。たまり醤油の香ばしさをそのまま楽しめます。',
+    category: 'mochi',
+    tags: ['オーブン', 'おかき', 'おやつ'],
+    ingredients: [
+      { name: 'たまり餅', amount: '80g' },
+      { name: '油', amount: '少量' },
+    ],
+    steps: [
+      {
+        position: 1,
+        instruction:
+          'たまり餅を、厚さをそろえて切ります。〔厚さは試作後に記入〕無理に薄く切らず、安定したまな板の上で切れる厚さにしてください。',
+      },
+      {
+        position: 2,
+        instruction: '天板に油を少量なじませ、お餅が重ならないように並べます。',
+      },
+      {
+        position: 3,
+        instruction:
+          'オーブンで焼きます。〔温度・時間は試作後に記入〕ふくらみや焦げに気をつけながら、様子を見て焼いてください。',
+      },
+      { position: 4, instruction: '網に取り出し、しっかり冷まします。' },
+    ],
+    relatedRecipeIds: ['age-mame-mochi'],
+    relatedProductIds: ['tamari'],
+    status: 'draft',
+    seo: {
+      title: '餅のおかきの作り方｜揚げずにオーブンで焼くたまり餅のおかき',
+      description:
+        '切り餅を揚げずにオーブンで焼いて作る、たまり餅のおかき。飛騨高山・山田もち店の切り餅で作るおやつのレシピです。',
+      canonicalPath: '/recipes/tamari-mochi-okaki',
+    },
+  },
 ];

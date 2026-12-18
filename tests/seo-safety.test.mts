@@ -1227,3 +1227,22 @@ test('New Year: the initial HTML connects seasonal search, quantity examples, gi
   assert.ok(schemas.some((s) => s['@type'] === 'BreadcrumbList'));
   assert.ok(!schemas.some((s) => s['@type'] === 'Product' || s['@type'] === 'Recipe'));
 });
+
+test('Recipe drafts: unpublished trial recipes are not served or listed', async (context) => {
+  if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
+  const hub = await (
+    await fetch(localOrigin + '/recipes', { headers: productionHeaders() })
+  ).text();
+  for (const slug of [
+    'milk-butter-mochi',
+    'miso-cream-mochi-gratin',
+    'kombu-mochi-kinchaku',
+    'yomogi-mochi-kinako',
+    'tamari-mochi-okaki',
+  ]) {
+    const res = await fetch(`${localOrigin}/recipes/${slug}`, { headers: productionHeaders() });
+    assert.equal(res.status, 404, `${slug} must stay unpublished`);
+    assert.ok(!hub.includes(`/recipes/${slug}`), `${slug} must not be listed`);
+  }
+  assert.ok(!hub.includes('試作後に記入'));
+});
