@@ -2,16 +2,18 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight, ShoppingBag, Wheat } from 'lucide-react';
+import { JsonLd } from '@/components/JsonLd';
 import { TrackedBaseLink } from '@/components/TrackedBaseLink';
 import { ScrollHero } from '@/components/ScrollHero';
 import { honokaName, honokaNotice, honokaSlides, honokaSweets } from '@/data/honoka';
 import { site } from '@/data/site';
-import { pageOpenGraph } from '@/lib/seo';
+import { breadcrumbJsonLd, pageOpenGraph } from '@/lib/seo';
 
 import styles from './honoka.module.css';
 
-const title = `${honokaName}のお菓子`;
-const description = `飛騨高山・山田もち店の三代目が始めた「${honokaName}」。朝市のりんご農家さんとの会話から生まれた紅玉のアップルパイ、試作中のクッキーサンド、陣屋前朝市限定の大福をご紹介します。`;
+const title = `${honokaName}｜飛騨高山の紅玉アップルパイと試作中のクッキーサンド`;
+const shareImage = honokaSlides[0];
+const description = `飛騨高山・山田もち店の「${honokaName}（ほのか）」。${honokaNotice}陣屋前朝市のりんご農家さんとの会話から生まれた、紅玉を皮ごと煮込んだアップルパイと、試作中の玄米粉のクッキーサンド、朝市限定のフルーツ大福をご紹介します。`;
 
 export const metadata: Metadata = {
   title,
@@ -21,15 +23,26 @@ export const metadata: Metadata = {
     title,
     description,
     path: '/honoka',
-    image: '/images/honoka-logo.webp',
-    imageAlt: `${honokaName}の稲穂のロゴ`,
+    image: shareImage.src,
+    imageAlt: shareImage.alt,
   }),
-  twitter: { card: 'summary', title, description, images: ['/images/honoka-logo.webp'] },
+  twitter: {
+    card: 'summary',
+    title,
+    description,
+    images: [{ url: shareImage.src, alt: shareImage.alt }],
+  },
 };
 
 export default function HonokaPage() {
   return (
     <main className={styles.page}>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'ホーム', path: '/' },
+          { name: honokaName, path: '/honoka' },
+        ])}
+      />
       <ScrollHero variant="honoka" next="#story" slides={honokaSlides}>
         <div className={styles.heroCopy}>
           <h1 className={styles.brand}>
@@ -118,7 +131,7 @@ export default function HonokaPage() {
         </h2>
         <div>
           {honokaSweets.map((sweet) => (
-            <article key={sweet.slug} className={styles.product}>
+            <article id={sweet.slug} key={sweet.slug} className={styles.product}>
               <figure className={styles.productPhoto}>
                 <div className={styles.whole}>
                   <Image

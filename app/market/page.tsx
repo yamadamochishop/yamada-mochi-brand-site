@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArticlePurchaseCTA } from '@/components/ArticlePurchaseCTA';
 import { site } from '@/data/site';
 import { JsonLd } from '@/components/JsonLd';
@@ -52,7 +53,15 @@ export default function MarketPage() {
               朝の場所。
             </h1>
             <p className="mt-8 leading-9 text-sumi/70">
-              山田もち店の原点は、飛騨高山・陣屋前朝市です。約50年、旅の途中に立ち寄る方や地域の方を迎えながら、お餅を届けてきました。朝市での出会いや会話は、商品づくりや贈り物を考えるきっかけになっています。
+              山田もち店の原点は、飛騨高山・陣屋前朝市です。約50年、旅の途中に立ち寄る方や地域の方を迎えながら、お餅を届けてきました。同じ朝市のりんご農家さんとの出会いから、
+              <Link
+                href="/honoka#apple-pie"
+                prefetch={false}
+                className="text-brown underline underline-offset-4"
+              >
+                穂ノ菓の紅玉アップルパイ
+              </Link>
+              が生まれました。
             </p>
           </div>
         </div>

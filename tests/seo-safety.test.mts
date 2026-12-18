@@ -435,7 +435,14 @@ test('Recipe Hub: confirmed content is rendered and unverified values stay out',
   }
   assert.match(visibleHub, /磯辺焼きの作り方/u);
   assert.match(visibleHub, /お餅のおいしい焼き方・解凍方法/u);
-  assert.match(hubHtml, /<title>お餅の焼き方・解凍方法とレシピ｜山田もち店<\/title>/u);
+  assert.match(
+    hubHtml,
+    /<title>切り餅のアレンジレシピ｜お餅の焼き方・解凍方法｜山田もち店<\/title>/u,
+  );
+  for (const target of ['recipe-guides', 'all-recipes', 'by-product']) {
+    assert.ok(visibleHub.includes(`href="#${target}"`));
+    assert.equal(visibleHub.split(`id="${target}"`).length, 2);
+  }
   assert.match(visibleHub, /レシピを見る/u);
   const hubJsonLd = [
     ...hubHtml.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
@@ -1098,6 +1105,42 @@ test('YM-010 WP-1: home and gift link to the matching set variants', async (cont
   assert.doesNotMatch(home, /href="\/products#set-6"[^>]*>商品を見る<\/a>/);
   assert.match(gift, /href="#6-frozen-gift"[^>]*>冷凍便の贈りもの用を見る<\/a>/);
   assert.match(gift, /id="6-frozen-gift"/);
+});
+
+test('Sweets: local search, product links, and preparation status agree', async (context) => {
+  if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
+  const [honoka, market, seasonal] = await Promise.all(
+    ['/honoka', '/market', '/seasonal'].map(async (path) => {
+      const res = await fetch(localOrigin + path, { headers: productionHeaders() });
+      assert.equal(res.status, 200);
+      return res.text();
+    }),
+  );
+  const html = withoutScripts(honoka);
+  assert.match(
+    html,
+    /<title>穂ノ菓[^<]*飛騨高山[^<]*紅玉アップルパイ[^<]*試作中のクッキーサンド｜山田もち店</u,
+  );
+  const honokaDescription = html.match(/name="description" content="([^"]*)"/u)?.[1] ?? '';
+  const noticeAt = honokaDescription.indexOf('オンライン販売は、現在準備中です。');
+  assert.ok(noticeAt >= 0 && noticeAt < honokaDescription.length / 2);
+  assert.match(honokaDescription, /試作中の玄米粉のクッキーサンド/u);
+  assert.match(html, /property="og:image" content="[^"]*honoka-apple-pie-cut.webp"/u);
+  const schemas = Array.from(
+    honoka.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
+    (match) => JSON.parse(match[1]),
+  );
+  const trail = schemas.find((schema) => schema['@type'] === 'BreadcrumbList');
+  assert.equal(trail.itemListElement.at(-1).item, productionOrigin + '/honoka');
+  assert.doesNotMatch(JSON.stringify(schemas), /"@type":"(?:Offer|Product)"/);
+  assert.match(withoutScripts(seasonal), /<title>飛騨高山・陣屋前朝市の季節のお品書き[^<]*大福/u);
+  for (const [source, id] of [
+    [market, 'apple-pie'],
+    [seasonal, 'market'],
+  ]) {
+    assert.ok(withoutScripts(source).includes(`href="/honoka#${id}"`));
+    assert.equal(html.split(`id="${id}"`).length, 2);
+  }
 });
 
 test('Renewal: still hero and a clear distinction between sweets and mochi orders', async (context) => {

@@ -438,11 +438,11 @@ export function SeasonalPage() {
               山田もち店では、一年を通してお届けする定番の切り餅のほかに、その時期にしか並ばないものを少しずつつくっています。飛騨高山の季節に合わせて、餅・漬物・パイ・大福と、季節ごとに顔ぶれが入れ替わります。
             </p>
             <Link
-              href="/honoka"
+              href="/honoka#market"
               prefetch={false}
-              className="inline-flex mt-6 py-3 font-serifjp tracking-[0.12em] border-b border-brown/60"
+              className="inline-flex mt-6 py-3 font-serifjp tracking-[0.06em] border-b border-brown/60"
             >
-              穂ノ菓のお菓子を見る　→
+              穂ノ菓のフルーツ大福を見る　→
             </Link>
           </div>
           <CurrentMonthPanel />

@@ -481,7 +481,7 @@ export const recipes: RecipeRecord[] = [
     publishedAt: '2026-08-28',
     status: 'published',
     seo: {
-      title: 'カリッと揚げ豆餅',
+      title: '豆餅の食べ方｜カリッと揚げ豆餅のレシピ',
       description:
         '三色豆餅を約2cm角に切って揚げ、熱いうちに塩をふる食べ方。飛騨高山・山田もち店の豆餅アレンジです。',
       canonicalPath: '/recipes/age-mame-mochi',
@@ -659,9 +659,9 @@ export const recipes: RecipeRecord[] = [
     publishedAt: '2026-09-11',
     status: 'published',
     seo: {
-      title: '草餅のあんバター｜よもぎ餅の簡単アレンジ',
+      title: 'よもぎ餅の食べ方｜トースターで作る草餅のあんバター',
       description:
-        '焼いた草餅につぶあんとバターをのせるだけ。飛騨高山・山田もち店のよもぎ餅で作る簡単なおやつです。',
+        'よもぎ餅をトースターで焼き、つぶあんとバターをのせて余熱で仕上げます。飛騨高山・山田もち店の草餅で作るおやつのレシピです。',
       canonicalPath: '/recipes/yomogi-an-butter',
     },
   },
