@@ -11,7 +11,7 @@ import { pageOpenGraph } from '@/lib/seo';
 import styles from './honoka.module.css';
 
 const title = `${honokaName}のお菓子`;
-const description = `山田もち店のお菓子ブランド「${honokaName}」。アップルパイと求肥入りレアチーズクリームのクッキーサンド、陣屋前朝市限定の大福をご案内します。`;
+const description = `飛騨高山・山田もち店の三代目が始めた「${honokaName}」。朝市のりんご農家さんとの会話から生まれた紅玉のアップルパイ、試作中のクッキーサンド、陣屋前朝市限定の大福をご紹介します。`;
 
 export const metadata: Metadata = {
   title,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export default function HonokaPage() {
   return (
     <main className={styles.page}>
-      <ScrollHero variant="honoka" next="#sweets" slides={honokaSlides}>
+      <ScrollHero variant="honoka" next="#story" slides={honokaSlides}>
         <div className={styles.heroCopy}>
           <h1 className={styles.brand}>
             {honokaName} <span>HONOKA</span>
@@ -46,33 +46,112 @@ export default function HonokaPage() {
             餅屋がつくる、季節のお菓子です。
           </p>
           <p className={styles.notice}>{honokaNotice}</p>
-          <a className={styles.more} href="#sweets">
-            お菓子を見る <ArrowDown size={17} strokeWidth={1.25} aria-hidden="true" />
+          <a className={styles.more} href="#story">
+            穂ノ菓のはじまりを読む <ArrowDown size={17} strokeWidth={1.25} aria-hidden="true" />
           </a>
         </div>
       </ScrollHero>
+
+      <section id="story" className={styles.story} aria-labelledby="story-heading">
+        <div className={styles.storyInner}>
+          <div className={styles.storyOpening}>
+            <p className={styles.kicker}>
+              <Wheat size={22} strokeWidth={1.25} aria-hidden="true" />
+              穂ノ菓のはじまり
+            </p>
+            <h2 id="story-heading" className={styles.heading}>
+              家族がくれた、
+              <br />
+              「おいしい」のひと言。
+            </h2>
+            <p className={styles.storyText}>
+              山田もち店の三代目・山田裕紀が、初めてチャーハンを作ったのは小学二年生のころ。田んぼと朝市の仕事から帰ってきた家族が、「おいしい」と喜んでくれた。そのうれしさが、料理人を目指すきっかけになりました。
+            </p>
+          </div>
+          <figure className={styles.portraits}>
+            <Image
+              src="/images/chef-era-yamada-yuki.jpg"
+              alt="料理人時代の山田裕紀"
+              width={568}
+              height={918}
+              sizes="(min-width: 768px) 23vw, 49vw"
+            />
+            <Image
+              src="/images/yamada-yuki-working-applepie.jpg"
+              alt="山田もち店で焼き上がったアップルパイを手にする三代目"
+              width={700}
+              height={230}
+              sizes="(min-width: 768px) 44vw, 92vw"
+            />
+            <figcaption>料理人時代と、飛騨高山でパイを焼く三代目</figcaption>
+          </figure>
+          <div className={styles.storyReturn}>
+            <h3>名古屋から、飛騨高山へ。</h3>
+            <p className={styles.storyText}>
+              名古屋で料理を学び、ビストロの料理長も務めた十二年間。2020年に高山へ戻り、家族と一緒に田んぼに入り、餅をつき、陣屋前朝市に立つようになりました。
+            </p>
+            <p className={styles.storyText}>
+              {site.founded}
+              の山田もち店で、祖父と父が守ってきた餅づくり。その手仕事を、今度はお菓子に生かしたい。そうして三代目が始めたのが、穂ノ菓（ほのか）です。
+            </p>
+          </div>
+          <dl className={styles.nameStory} aria-label="穂ノ菓の名前に込めたもの">
+            <div>
+              <dt>穂</dt>
+              <dd>家族の田んぼ</dd>
+            </div>
+            <div>
+              <dt>ノ</dt>
+              <dd>人と人とのつながり</dd>
+            </div>
+            <div>
+              <dt>菓</dt>
+              <dd>新しいお菓子への挑戦</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
       <section id="sweets" className={styles.products} aria-labelledby="sweets-heading">
         <h2 id="sweets-heading" className={styles.sectionTitle}>
-          お菓子のご紹介
+          穂ノ菓のお菓子
         </h2>
         <div>
           {honokaSweets.map((sweet) => (
             <article key={sweet.slug} className={styles.product}>
               <figure className={styles.productPhoto}>
-                <Image
-                  src={sweet.photo.src}
-                  alt={sweet.photo.alt}
-                  fill
-                  sizes="(min-width: 768px) 55vw, 90vw"
-                  className="object-cover"
-                />
+                <div className={styles.whole}>
+                  <Image
+                    src={sweet.photo.src}
+                    alt={sweet.photo.alt}
+                    fill
+                    sizes="(min-width: 768px) 55vw, 90vw"
+                    className="object-cover"
+                  />
+                </div>
+                {sweet.detailPhoto && (
+                  <div className={styles.detail}>
+                    <Image
+                      src={sweet.detailPhoto.src}
+                      alt={sweet.detailPhoto.alt}
+                      fill
+                      sizes="(min-width: 768px) 24vw, 46vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
                 {sweet.photo.caption && (
                   <figcaption className={styles.photoLabel}>{sweet.photo.caption}</figcaption>
                 )}
               </figure>
               <div>
                 <h3 className={styles.productName}>{sweet.name}</h3>
-                <p className={styles.description}>{sweet.description}</p>
+                <p className={styles.productHeadline}>{sweet.headline}</p>
+                {sweet.story.map((paragraph) => (
+                  <p className={styles.description} key={paragraph}>
+                    {paragraph}
+                  </p>
+                ))}
                 {sweet.purchaseUrl ? (
                   <TrackedBaseLink
                     href={sweet.purchaseUrl}
@@ -116,42 +195,6 @@ export default function HonokaPage() {
           />
         </aside>
       </section>
-      <section id="story" className={styles.story} aria-labelledby="story-heading">
-        <div className={styles.storyInner}>
-          <div>
-            <Wheat size={27} strokeWidth={1.25} aria-hidden="true" className={styles.wheat} />
-            <h2 id="story-heading" className={styles.heading}>
-              家族の田んぼから、
-              <br />
-              穂ノ菓へ。
-            </h2>
-          </div>
-          <div className={styles.storyText}>
-            <p>
-              飛騨高山で米を育て、餅をつき、陣屋前朝市に立つ。{site.founded}
-              の山田もち店が、家族で続けてきた仕事です。
-            </p>
-            <p>
-              名古屋で料理を学んだ三代目が、その餅づくりの技をお菓子に生かしたいと始めたのが、穂ノ菓（ほのか）です。
-            </p>
-          </div>
-          <dl className={styles.nameStory}>
-            <div>
-              <dt>穂</dt>
-              <dd>家族の田んぼ</dd>
-            </div>
-            <div>
-              <dt>ノ</dt>
-              <dd>人と人とのつながり</dd>
-            </div>
-            <div>
-              <dt>菓</dt>
-              <dd>新しいお菓子への挑戦</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
       <section className={styles.shop} data-purchase-area>
         <div>
           <ShoppingBag size={23} strokeWidth={1.3} aria-hidden="true" />
