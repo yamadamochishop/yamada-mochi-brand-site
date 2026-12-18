@@ -21,13 +21,13 @@ import { breadcrumbJsonLd, pageOpenGraph, recipeItemListJsonLd } from '@/lib/seo
 const heroImage = '/images/web-plain-yakimochi.webp';
 const heroImageAlt = '小皿の醤油とともに器に盛った山田もち店の切り餅';
 
-const pageTitle = 'お餅の焼き方・解凍方法とレシピ';
+const pageTitle = '切り餅のアレンジレシピ｜お餅の焼き方・解凍方法';
 
 const description =
-  '切り餅のおいしい焼き方（トースター・フライパン・電子レンジ）や冷凍したお餅の解凍方法、磯辺焼きの作り方から、食事やおやつのアレンジまで。飛騨高山・山田もち店のお餅のレシピをご紹介します。';
+  '切り餅で作るピザ餅や明太子マヨ餅、草餅のあんバターなど、食事からおやつまで。お餅の種類や材料でレシピを探せます。トースターやフライパンでの焼き方、冷凍餅の解凍方法もご紹介します。';
 
 const lead =
-  '焼くだけでもおいしいお餅を、毎日の食卓でもっと楽しめるように。基本の焼き方や冷凍したお餅の解凍方法、定番の磯辺焼きから、食事になるアレンジ、甘いおやつまでご紹介します。';
+  'お昼にはトースターで焼くピザ餅、おやつには草餅のあんバター。お手元の切り餅で作れるアレンジレシピと、基本の焼き方・解凍方法をご紹介します。';
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -60,7 +60,21 @@ export default function RecipesPage() {
       <JsonLd data={recipeItemListJsonLd(publishedRecipes)} />
 
       <section className="ym-container pt-20 md:pt-28">
-        <SectionHeading eyebrow="RECIPES" title="お餅の焼き方とレシピ" lead={lead} as="h1" />
+        <SectionHeading eyebrow="RECIPES" title="切り餅のレシピ" lead={lead} as="h1" />
+        <nav
+          aria-label="レシピの探し方"
+          className="-mt-5 mb-14 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm text-brown"
+        >
+          <a className="py-3 underline underline-offset-8" href="#recipe-guides">
+            基本の焼き方・磯辺焼き
+          </a>
+          <a className="py-3 underline underline-offset-8" href="#all-recipes">
+            レシピを検索
+          </a>
+          <a className="py-3 underline underline-offset-8" href="#by-product">
+            お餅の種類から探す
+          </a>
+        </nav>
       </section>
 
       <section aria-labelledby="recipe-guides" className="ym-container">
@@ -71,7 +85,7 @@ export default function RecipesPage() {
               id="recipe-guides"
               className="mt-4 font-serifjp text-2xl leading-relaxed tracking-[0.12em] md:text-3xl"
             >
-              まずは、この二つから
+              お餅の焼き方と磯辺焼き
             </h2>
           </div>
           <p className="text-sm leading-7 text-sumi/65 md:max-w-sm md:text-right">
@@ -145,7 +159,10 @@ export default function RecipesPage() {
         <div className="ym-container py-20 md:py-24">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs tracking-brand text-brown/85">BY PRODUCT</p>
-            <h2 className="mt-4 font-serifjp text-2xl leading-relaxed tracking-[0.12em] md:text-3xl">
+            <h2
+              id="by-product"
+              className="mt-4 font-serifjp text-2xl leading-relaxed tracking-[0.12em] md:text-3xl"
+            >
               お餅から探す
             </h2>
             <p className="mt-6 leading-8 text-sumi/70">
