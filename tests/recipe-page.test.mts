@@ -17,6 +17,7 @@ import {
   getRecipesForProduct,
   linksToBaseTechnique,
   publishedRecipes,
+  recipeIndexPaths,
   recipeImageNotice,
   recipeSortOptions,
   sortRecipes,
@@ -24,6 +25,7 @@ import {
   toRecipeListItem,
 } from '../lib/recipe-page.ts';
 import { products } from '../data/catalog.ts';
+import { recipes } from '../data/recipes.ts';
 import { recipeItemListJsonLd, recipeJsonLd } from '../lib/seo.ts';
 import type { RecipeRecord } from '../types/content-model.ts';
 import { frozenCookingNote } from '../data/catalog.ts';
@@ -212,7 +214,9 @@ test('filter options: products with recipes and unique tags in appearance order'
 
 test('getRecipeInventory: one row per recipe with image and popularity status', () => {
   const rows = getRecipeInventory();
-  assert.equal(rows.length, 13);
+  // 公開13件と、試作前の下書き5件。
+  assert.equal(rows.length, 18);
+  assert.equal(rows.filter((row) => row.status === 'draft').length, 5);
   const imageRecipeIds = new Set([
     'mochi-yakikata',
     'isobeyaki',
@@ -455,4 +459,34 @@ test('YM-012: isobeyaki arrangement data follows the approved draft and stays ou
       '※味付きのお餅を使用する場合は、お餅自体の塩気に合わせて調味料の量を調整してください。',
     ),
   );
+});
+
+test('Recipe drafts: untested recipes stay unpublished until every placeholder is filled', () => {
+  const placeholder = '試作後に記入';
+  for (const recipe of publishedRecipes) {
+    assert.ok(
+      !JSON.stringify(recipe).includes(placeholder),
+      `${recipe.id} is published with an unfilled trial placeholder`,
+    );
+  }
+
+  const draftIds = [
+    'milk-butter-mochi',
+    'miso-cream-mochi-gratin',
+    'kombu-mochi-kinchaku',
+    'yomogi-mochi-kinako',
+    'tamari-mochi-okaki',
+  ];
+  for (const id of draftIds) {
+    const draft = recipes.find((recipe) => recipe.id === id);
+    assert.ok(draft, `${id} exists`);
+    if (draft.status !== 'draft') continue;
+    assert.equal(draft.mainImage, undefined, `${id} has no photo until a real one is taken`);
+    assert.equal(draft.publishedAt, undefined);
+    assert.ok(!publishedRecipes.some((recipe) => recipe.id === id));
+    assert.ok(!recipeIndexPaths.includes(`/recipes/${draft.slug}`));
+    for (const productId of draft.relatedProductIds) {
+      assert.ok(!getRecipesForProduct(productId).some((recipe) => recipe.id === id));
+    }
+  }
 });
