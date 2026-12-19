@@ -42,7 +42,7 @@ export function RecipeProductCta({
           id="recipe-product-title"
           className="mt-4 text-center font-serifjp text-2xl leading-relaxed tracking-[0.12em] md:text-3xl"
         >
-          このレシピに使ったお餅
+          このレシピに使うお餅
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-7 text-sumi/65">
           飛騨高山の家族で仕上げている切り餅です。商品ページで味の特徴や保存方法をご覧いただけます。

@@ -44,6 +44,11 @@ const currentIndexablePaths = [
   '/recipes/dashi-butter-mochi',
   '/recipes/mochi-pizza',
   '/recipes/mochi-ebi-ajillo',
+  '/recipes/milk-butter-mochi',
+  '/recipes/miso-cream-mochi-gratin',
+  '/recipes/kombu-mochi-kinchaku',
+  '/recipes/yomogi-mochi-kinako',
+  '/recipes/tamari-mochi-okaki',
   '/brand-story',
   '/craft',
   '/third-generation',
@@ -412,9 +417,9 @@ test('Recipe Hub: confirmed content is rendered and unverified values stay out',
   assert.doesNotMatch(visibleHub, /注目レシピ|人気順/u);
   assert.match(visibleHub, /data-recipe-explorer/);
   assert.match(visibleHub, /お餅で絞り込む/u);
-  assert.match(visibleHub, /13(<!-- -->)?件のレシピ/u);
-  // 画像のある7件は写真付き、残る6件は画像枠なしのコンパクトなテキストカード。
-  assert.equal((visibleHub.match(/data-recipe-card=/g) ?? []).length, 13);
+  assert.match(visibleHub, /18(<!-- -->)?件のレシピ/u);
+  // 画像のある7件は写真付き、残る11件は画像枠なしのコンパクトなテキストカード。
+  assert.equal((visibleHub.match(/data-recipe-card=/g) ?? []).length, 18);
   assert.doesNotMatch(visibleHub, /写真は準備中です|data-recipe-image="placeholder"/u);
   assert.equal(
     (visibleHub.match(/<img\b[^>]*>/g) ?? []).length,
@@ -449,7 +454,7 @@ test('Recipe Hub: confirmed content is rendered and unverified values stay out',
   ].map((match) => JSON.parse(match[1]));
   const itemList = hubJsonLd.find((entry) => entry['@type'] === 'ItemList');
   assert.ok(itemList);
-  assert.equal(itemList.itemListElement.length, 13);
+  assert.equal(itemList.itemListElement.length, 18);
   assert.equal(
     itemList.itemListElement.every((item: { url?: string }) =>
       item.url?.startsWith(`${productionOrigin}/recipes/`),
@@ -468,7 +473,7 @@ test('Recipe Hub: confirmed content is rendered and unverified values stay out',
   // YM-009: 可視パンくず・基本情報・購入導線の見出し・商品一覧への導線。
   assert.match(detailHtml, /aria-label="パンくずリスト"/u);
   assert.match(detailHtml, /使うお餅/u);
-  assert.match(detailHtml, /このレシピに使ったお餅/u);
+  assert.match(detailHtml, /このレシピに使うお餅/u);
   assert.match(detailHtml, /山田もち店のお餅をすべて見る/u);
   assert.match(detailHtml, /href="\/products"/);
   // 購入導線: BASEが主CTA、食べチョク・ポケマルは副次リンク（URLは data/site の正本）。
@@ -1228,7 +1233,7 @@ test('New Year: the initial HTML connects seasonal search, quantity examples, gi
   assert.ok(!schemas.some((s) => s['@type'] === 'Product' || s['@type'] === 'Recipe'));
 });
 
-test('Recipe drafts: unpublished trial recipes are not served or listed', async (context) => {
+test('Recipe proposals: discoverable with guidance, no unverified photo or Recipe schema', async (context) => {
   if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
   const hub = await (
     await fetch(localOrigin + '/recipes', { headers: productionHeaders() })
@@ -1241,8 +1246,13 @@ test('Recipe drafts: unpublished trial recipes are not served or listed', async 
     'tamari-mochi-okaki',
   ]) {
     const res = await fetch(`${localOrigin}/recipes/${slug}`, { headers: productionHeaders() });
-    assert.equal(res.status, 404, `${slug} must stay unpublished`);
-    assert.ok(!hub.includes(`/recipes/${slug}`), `${slug} must not be listed`);
+    assert.equal(res.status, 200, slug);
+    const html = await res.text();
+    const visible = withoutScripts(html);
+    assert.ok(withoutScripts(hub).includes(`href="/recipes/${slug}"`), slug);
+    assert.ok(visible.includes(`href="${productionOrigin}/recipes/${slug}"`));
+    assert.match(visible, /まだ試作していない[\s\S]*分量と加熱時間は目安[\s\S]*id="recipe-steps"/u);
+    assert.doesNotMatch(html, /試作後に記入|〔|このレシピに使ったお餅|"@type":"Recipe"/u);
   }
   assert.ok(!hub.includes('試作後に記入'));
 });

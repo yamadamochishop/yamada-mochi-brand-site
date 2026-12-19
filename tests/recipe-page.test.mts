@@ -171,12 +171,12 @@ test('filterRecipeList: query, product, and sort compose and normalize width/cas
 
   assert.deepEqual(
     filterRecipeList(items, { query: 'チーズ' }).map((i) => i.slug),
-    ['ebi-mochi-cheese-pizza', 'mochi-pizza'],
+    ['ebi-mochi-cheese-pizza', 'mochi-pizza', 'miso-cream-mochi-gratin'],
   );
   // 半角カナ・空白入りでも同じ結果。
   assert.deepEqual(
     filterRecipeList(items, { query: 'ﾁｰｽﾞ ' }).map((i) => i.slug),
-    ['ebi-mochi-cheese-pizza', 'mochi-pizza'],
+    ['ebi-mochi-cheese-pizza', 'mochi-pizza', 'miso-cream-mochi-gratin'],
   );
   assert.deepEqual(
     filterRecipeList(items, { query: 'チーズ', productSlug: 'ebi' }).map((i) => i.slug),
@@ -184,16 +184,16 @@ test('filterRecipeList: query, product, and sort compose and normalize width/cas
   );
   // 商品絞り込みは「使うお餅」に基づく。全商品共通の焼き方はどの商品でも出る。
   const kombu = filterRecipeList(items, { productSlug: 'kombu' }).map((i) => i.slug);
-  assert.deepEqual(kombu, ['mochi-yakikata', 'kombu-mochi-ozoni-fu']);
+  assert.deepEqual(kombu, ['mochi-yakikata', 'kombu-mochi-ozoni-fu', 'kombu-mochi-kinchaku']);
   // タグでも引ける。
   assert.deepEqual(
     filterRecipeList(items, { tag: '電子レンジ' }).map((i) => i.slug),
-    ['mochi-yakikata', 'dashi-butter-mochi'],
+    ['mochi-yakikata', 'dashi-butter-mochi', 'milk-butter-mochi'],
   );
   assert.deepEqual(filterRecipeList(items, { query: '存在しない語' }), []);
   // 並び替えは絞り込み後に効く。
   const newest = filterRecipeList(items, { sort: 'newest' });
-  assert.equal(newest[0].publishedAt, '2026-09-11');
+  assert.equal(newest[0].publishedAt, '2026-12-19');
   assert.equal(newest[newest.length - 1].publishedAt, '2026-08-28');
   assert.equal(newest.length, items.length);
 });
@@ -214,9 +214,8 @@ test('filter options: products with recipes and unique tags in appearance order'
 
 test('getRecipeInventory: one row per recipe with image and popularity status', () => {
   const rows = getRecipeInventory();
-  // 公開13件と、試作前の下書き5件。
   assert.equal(rows.length, 18);
-  assert.equal(rows.filter((row) => row.status === 'draft').length, 5);
+  assert.equal(rows.filter((row) => row.status === 'draft').length, 0);
   const imageRecipeIds = new Set([
     'mochi-yakikata',
     'isobeyaki',
@@ -356,13 +355,21 @@ test('mochi-yakikata: method links cover the toaster steps and every alternative
   assert.equal(linksToBaseTechnique(yakikata), false);
 });
 
-test('YM-012: eleven untouched recipes retain their pre-change outputs', () => {
+test('YM-012: the eleven original recipes retain their outputs except for new related links', () => {
   const baseline = JSON.parse(
     readFileSync(new URL('./fixtures/ym012-legacy-recipes.json', import.meta.url), 'utf8'),
   );
-  for (const recipe of publishedRecipes.filter(
-    (item) => !['mochi-yakikata', 'isobeyaki'].includes(item.id),
-  )) {
+  // 同じお餅の新着レシピが、別の味で補っていた枠に入る。
+  const updatedLinks: Record<string, string[]> = {
+    'kombu-mochi-ozoni-fu': ['mochi-yakikata', 'kombu-mochi-kinchaku', 'isobeyaki'],
+    'yomogi-mochi-zenzai': ['mochi-yakikata', 'yomogi-an-butter', 'yomogi-mochi-kinako'],
+    'tamari-mochi-butter-pepper': ['mochi-yakikata', 'tamari-mochi-okaki', 'isobeyaki'],
+    'yomogi-an-butter': ['mochi-yakikata', 'yomogi-mochi-zenzai', 'yomogi-mochi-kinako'],
+  };
+  assert.equal(Object.keys(baseline).length, 11);
+  for (const id of Object.keys(baseline)) {
+    const recipe = publishedRecipes.find((item) => item.id === id);
+    assert.ok(recipe, id);
     assert.deepEqual(
       {
         methodLinks: getRecipeMethodLinks(recipe),
@@ -372,7 +379,7 @@ test('YM-012: eleven untouched recipes retain their pre-change outputs', () => {
         ),
         recipeJsonLd: recipeJsonLd(recipe),
       },
-      baseline[recipe.id],
+      { ...baseline[id], relatedRecipeIds: updatedLinks[id] ?? baseline[id].relatedRecipeIds },
       recipe.id,
     );
   }
@@ -461,7 +468,7 @@ test('YM-012: isobeyaki arrangement data follows the approved draft and stays ou
   );
 });
 
-test('Recipe drafts: untested recipes stay unpublished until every placeholder is filled', () => {
+test('Recipe proposals: published copy is complete and draft records stay private', () => {
   const placeholder = '試作後に記入';
   for (const recipe of publishedRecipes) {
     assert.ok(
@@ -470,23 +477,11 @@ test('Recipe drafts: untested recipes stay unpublished until every placeholder i
     );
   }
 
-  const draftIds = [
-    'milk-butter-mochi',
-    'miso-cream-mochi-gratin',
-    'kombu-mochi-kinchaku',
-    'yomogi-mochi-kinako',
-    'tamari-mochi-okaki',
-  ];
-  for (const id of draftIds) {
-    const draft = recipes.find((recipe) => recipe.id === id);
-    assert.ok(draft, `${id} exists`);
-    if (draft.status !== 'draft') continue;
-    assert.equal(draft.mainImage, undefined, `${id} has no photo until a real one is taken`);
-    assert.equal(draft.publishedAt, undefined);
-    assert.ok(!publishedRecipes.some((recipe) => recipe.id === id));
+  for (const draft of recipes.filter((recipe) => recipe.status === 'draft')) {
+    assert.ok(!publishedRecipes.some((recipe) => recipe.id === draft.id));
     assert.ok(!recipeIndexPaths.includes(`/recipes/${draft.slug}`));
     for (const productId of draft.relatedProductIds) {
-      assert.ok(!getRecipesForProduct(productId).some((recipe) => recipe.id === id));
+      assert.ok(!getRecipesForProduct(productId).some((recipe) => recipe.id === draft.id));
     }
   }
 });
