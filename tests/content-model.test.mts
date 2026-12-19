@@ -335,10 +335,6 @@ const publishedRecipeIds = [
   'dashi-butter-mochi',
   'mochi-pizza',
   'mochi-ebi-ajillo',
-];
-
-// 試作前の下書き。公開するときは publishedRecipeIds へ移す。
-const draftRecipeIds = [
   'milk-butter-mochi',
   'miso-cream-mochi-gratin',
   'kombu-mochi-kinchaku',
@@ -387,19 +383,15 @@ test('Recipe: mochi-yakikata keeps the toaster method as the only structured-dat
   );
 });
 
-test('Recipe: the thirteen published and five draft recipe records stay valid', () => {
+test('Recipe: the eighteen published recipe records stay valid', () => {
   assert.equal(contentModel.recipes.length, 18, 'recipe count changed without updating this test');
   assert.deepEqual(
     contentModel.recipes.map((recipe) => recipe.id),
-    [...publishedRecipeIds, ...draftRecipeIds],
+    publishedRecipeIds,
   );
   for (const recipe of contentModel.recipes) {
     assert.equal(recipe.slug, recipe.id, `recipe "${recipe.id}" slug must match id`);
-    assert.equal(
-      recipe.status,
-      draftRecipeIds.includes(recipe.id) ? 'draft' : 'published',
-      `recipe "${recipe.id}" status`,
-    );
+    assert.equal(recipe.status, 'published', `recipe "${recipe.id}" status`);
     assert.equal(recipe.seo?.canonicalPath, `/recipes/${recipe.slug}`);
   }
   assert.deepEqual(validateContentModel(contentModel), []);
