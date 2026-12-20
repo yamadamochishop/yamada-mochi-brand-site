@@ -165,6 +165,9 @@ export default function NewYearMochiPage() {
                 ))}
               </ul>
               <p className="text-sm">送料別。贈りもの用はギフト箱入りで、熨斗に対応しています。</p>
+              <Link className={link + ' mt-2 inline-flex min-h-11 items-center text-sm'} href="#delivery">
+                常温便・冷凍便と年末年始の発送案内を確認
+              </Link>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <Link className="ym-btn ym-btn-primary" href="/products#sets">
                   食べ比べセットを見る
