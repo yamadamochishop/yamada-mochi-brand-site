@@ -9,10 +9,11 @@ import {
 } from './content-model/seasonal-calendar.ts';
 import type { SeasonalProductRecord } from '../types/content-model.ts';
 
-export const SEASONAL_LISTING_MONTH = 10;
+export const SEASONAL_LISTING_MONTH = 12;
 
 /** 「今、店先にあるもの」に出す商品はHuman管理。販売が終わった商品はここから外す。 */
-export const currentSeasonalProductIds = ['konasu-pickles', 'akakabu-nagazuke'] as const;
+// Human確認済み（2026-12-21）: 12月の陣屋前朝市に並んでいる品。
+export const currentSeasonalProductIds = ['hida-apple-pie', 'akakabu-maruzuke', 'umezuke'] as const;
 
 const categoryLabels: Record<SeasonalProductRecord['category'], string> = {
   mochi: 'お餅',
@@ -80,10 +81,14 @@ function toPageProduct(
     return location.name;
   });
   const statusLabel = resolveStatusLabel(product, includeStatus);
+  // 販売時期の目安を必ず出し、補足（在庫で前後・終了予定など）は括弧で添える。
+  // 補足だけを出すと、何が前後するのか読み取れないため。
+  const currentMonthNote =
+    product.salesPeriod.note || product.notes?.find((note) => note.includes('終了予定'));
   const currentMonthLabel = includeStatus
-    ? product.salesPeriod.note ||
-      product.notes?.find((note) => note.includes('終了予定')) ||
-      product.salesPeriod.display
+    ? currentMonthNote
+      ? `${product.salesPeriod.display}（${currentMonthNote}）`
+      : product.salesPeriod.display
     : undefined;
 
   return {

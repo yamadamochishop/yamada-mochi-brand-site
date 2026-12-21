@@ -103,13 +103,14 @@ test('availability only marks the human-confirmed groups available', () => {
   const availableSeasonalIds = seasonalProducts
     .filter((product) => product.availabilityStatus === 'available')
     .map((product) => product.id);
-  assert.deepEqual(availableSeasonalIds, [
-    'umezuke',
-    'akakabu-maruzuke',
-    'akakabu-nagazuke',
-    'konasu-pickles',
-  ]);
-  // 季節限定の4商品はHuman確認済みで2026年の販売を終えている。
+  assert.deepEqual(availableSeasonalIds, ['umezuke', 'akakabu-maruzuke', 'hida-apple-pie']);
+  // 2026-12-21 Human確認: 12月の店先にない長漬け・小茄子は2026年の販売を終えている。
+  for (const id of ['akakabu-nagazuke', 'konasu-pickles']) {
+    const record = seasonalProducts.find((product) => product.id === id)!;
+    assert.equal(record.availabilityStatus, 'ended');
+    assert.deepEqual(record.notes, ['2026年シーズンの販売は終了しました']);
+  }
+  // 以前から終了扱いの季節限定4商品（飛騨桃パイ・青朴葉餅・洋梨パイ・シャインマスカット大福）も、Human確認済みで2026年の販売を終えている。
   assert.equal(
     seasonalProducts.find((product) => product.id === 'hida-peach-pie')?.availabilityStatus,
     'ended',

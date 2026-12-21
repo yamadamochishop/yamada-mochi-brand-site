@@ -69,11 +69,11 @@ test('current status labels are human-managed and unknown products receive no ba
   const model = buildSeasonalPageModel();
   assert.deepEqual(
     model.currentProducts.map((product) => product.statusLabel),
-    ['販売中', '販売中'],
+    ['販売中', '販売中', '販売中'],
   );
   assert.deepEqual(
     model.currentProducts.map((product) => product.currentMonthLabel),
-    ['7月〜10月', '4月〜11月'],
+    ['9月〜5月（リンゴの在庫により前後）', '通年', '通年'],
   );
   const unknownIds = seasonalProducts
     .filter((product) => product.availabilityStatus === 'unknown')
@@ -138,7 +138,8 @@ test('洋梨パイは2026年販売終了。未確定の商品情報を流用し�
     pear.commitment,
     pear.catchcopy,
     pear.story,
-  ]) assert.equal(field, undefined);
+  ])
+    assert.equal(field, undefined);
   assert.equal(pear.images.length, 0);
   assert.equal(pear.commerce.status, 'unavailable');
   assert.deepEqual(pear.salesLocationIds, []);
@@ -162,13 +163,20 @@ test('青朴葉餅 is finished for 2026 and only appears in the ended group', ()
 
   assert.deepEqual(
     model.endedProducts.map((product) => product.id),
-    ['hida-peach-pie', 'yonashi-pie', 'shine-muscat-daifuku', 'ao-hoba-mochi'],
+    [
+      'akakabu-nagazuke',
+      'konasu-pickles',
+      'hida-peach-pie',
+      'yonashi-pie',
+      'shine-muscat-daifuku',
+      'ao-hoba-mochi',
+    ],
   );
   assert.equal(
     model.endedProducts.every((product) => product.statusLabel === '販売終了'),
     true,
   );
-  // 「今、店先にあるもの」と「10月のお品書き」は同じ currentProducts を読む。
+  // 「今、店先にあるもの」と「12月のお品書き」は同じ currentProducts を読む。
   assert.equal(
     model.currentProducts.some((product) => product.id === 'ao-hoba-mochi'),
     false,
@@ -196,7 +204,10 @@ test('シャインマスカット大福は2026年販売終了。商品記録と�
   assert.equal(product.categoryLabel, '和菓子');
   assert.equal(product.images[0]?.src, '/images/shine-muscat-daifuku-main.webp');
   assert.deepEqual(product.notes, ['2026年シーズンの販売は終了しました']);
-  assert.equal(model.currentProducts.some((item) => item.id === product.id), false);
+  assert.equal(
+    model.currentProducts.some((item) => item.id === product.id),
+    false,
+  );
   assert.deepEqual(
     Array.from({ length: 12 }, (_, index) => index + 1).filter((month) =>
       seasonalIdsForMonth(month).includes('shine-muscat-daifuku'),
@@ -222,7 +233,8 @@ test('Mutation G: 洋梨パイを販売中に戻すと終了商品から消え�
     false,
   );
   assert.equal(
-    buildSeasonalPageModel().endedProducts.find((product) => product.id === 'yonashi-pie')?.statusLabel,
+    buildSeasonalPageModel().endedProducts.find((product) => product.id === 'yonashi-pie')
+      ?.statusLabel,
     '販売終了',
   );
 });
@@ -300,36 +312,36 @@ test('seasonal month-boundary warnings remain non-blocking and are testable', ()
 
 test('the listing month agrees with every product shown as currently on the shelf', () => {
   assert.deepEqual(getSeasonalListingConsistencyErrors(), []);
-  assert.equal(SEASONAL_LISTING_MONTH, 10);
+  assert.equal(SEASONAL_LISTING_MONTH, 12);
 });
 
 test('Listing Mutation A: keeping a finished product in the current list is rejected', () => {
   const mutation = cloneRecords();
   // 青朴葉餅を ended にしたのに ID リストへ残す、という今日踏んだ事故の型。
-  mutation.find((product) => product.id === 'konasu-pickles')!.availabilityStatus = 'ended';
+  mutation.find((product) => product.id === 'hida-apple-pie')!.availabilityStatus = 'ended';
   assert.match(
     getSeasonalListingConsistencyErrors(mutation).join('\n'),
-    /konasu-pickles.*availabilityStatus is "ended"/u,
+    /hida-apple-pie.*availabilityStatus is "ended"/u,
   );
 });
 
 test('Listing Mutation B: a product outside the listing month is rejected', () => {
   const mutation = cloneRecords();
   // 月を進めてリストを直し忘れる型（ここでは商品側を月から外して同じ食い違いを作る）。
-  const konasu = mutation.find((product) => product.id === 'konasu-pickles')!;
-  konasu.salesPeriod.startMonth = 11;
-  konasu.salesPeriod.endMonth = 12;
+  const applePie = mutation.find((product) => product.id === 'hida-apple-pie')!;
+  applePie.salesPeriod.startMonth = 1;
+  applePie.salesPeriod.endMonth = 5;
   assert.match(
     getSeasonalListingConsistencyErrors(mutation).join('\n'),
-    /konasu-pickles.*does not include month 10/u,
+    /hida-apple-pie.*does not include month 12/u,
   );
 });
 
 test('human-managed listing month has a non-blocking Asia/Tokyo staleness guard', () => {
-  assert.deepEqual(getSeasonalListingWarnings(new Date('2026-10-09T00:00:00Z')), []);
+  assert.deepEqual(getSeasonalListingWarnings(new Date('2026-12-09T00:00:00Z')), []);
   assert.match(
-    getSeasonalListingWarnings(new Date('2026-11-01T00:00:00Z')).join('\n'),
-    /listing month is 10.*Asia\/Tokyo month is 11/,
+    getSeasonalListingWarnings(new Date('2027-01-01T00:00:00Z')).join('\n'),
+    /listing month is 12.*Asia\/Tokyo month is 1\b/,
   );
 });
 
@@ -384,11 +396,18 @@ test('Mutation A: reviving blue hoba as available breaks the finished-sales cont
   // 飛騨桃パイは引き続きendedなので、青朴葉餅だけが終えたものの枠から消える。
   assert.deepEqual(
     buildSeasonalPageModel(mutation).endedProducts.map((candidate) => candidate.id),
-    ['hida-peach-pie', 'yonashi-pie', 'shine-muscat-daifuku'],
+    ['akakabu-nagazuke', 'konasu-pickles', 'hida-peach-pie', 'yonashi-pie', 'shine-muscat-daifuku'],
   );
   assert.deepEqual(
     buildSeasonalPageModel().endedProducts.map((candidate) => candidate.id),
-    ['hida-peach-pie', 'yonashi-pie', 'shine-muscat-daifuku', 'ao-hoba-mochi'],
+    [
+      'akakabu-nagazuke',
+      'konasu-pickles',
+      'hida-peach-pie',
+      'yonashi-pie',
+      'shine-muscat-daifuku',
+      'ao-hoba-mochi',
+    ],
   );
 });
 
@@ -435,12 +454,14 @@ test('Mutation E: 終了済み大福をunknownにすると終了商品から消�
   const mutation = cloneRecords();
   mutation.find((product) => product.id === 'shine-muscat-daifuku')!.availabilityStatus = 'unknown';
   assert.equal(
-    buildSeasonalPageModel(mutation).endedProducts.some((product) => product.id === 'shine-muscat-daifuku'),
+    buildSeasonalPageModel(mutation).endedProducts.some(
+      (product) => product.id === 'shine-muscat-daifuku',
+    ),
     false,
   );
   assert.equal(
-    buildSeasonalPageModel().endedProducts.find((product) => product.id === 'shine-muscat-daifuku')?.statusLabel,
+    buildSeasonalPageModel().endedProducts.find((product) => product.id === 'shine-muscat-daifuku')
+      ?.statusLabel,
     '販売終了',
   );
 });
-
