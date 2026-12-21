@@ -81,10 +81,14 @@ function toPageProduct(
     return location.name;
   });
   const statusLabel = resolveStatusLabel(product, includeStatus);
+  // 販売時期の目安を必ず出し、補足（在庫で前後・終了予定など）は括弧で添える。
+  // 補足だけを出すと、何が前後するのか読み取れないため。
+  const currentMonthNote =
+    product.salesPeriod.note || product.notes?.find((note) => note.includes('終了予定'));
   const currentMonthLabel = includeStatus
-    ? product.salesPeriod.note ||
-      product.notes?.find((note) => note.includes('終了予定')) ||
-      product.salesPeriod.display
+    ? currentMonthNote
+      ? `${product.salesPeriod.display}（${currentMonthNote}）`
+      : product.salesPeriod.display
     : undefined;
 
   return {

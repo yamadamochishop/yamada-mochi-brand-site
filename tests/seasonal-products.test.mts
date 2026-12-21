@@ -110,7 +110,7 @@ test('availability only marks the human-confirmed groups available', () => {
     assert.equal(record.availabilityStatus, 'ended');
     assert.deepEqual(record.notes, ['2026年シーズンの販売は終了しました']);
   }
-  // 季節限定の4商品はHuman確認済みで2026年の販売を終えている。
+  // 以前から終了扱いの季節限定4商品（飛騨桃パイ・青朴葉餅・洋梨パイ・シャインマスカット大福）も、Human確認済みで2026年の販売を終えている。
   assert.equal(
     seasonalProducts.find((product) => product.id === 'hida-peach-pie')?.availabilityStatus,
     'ended',

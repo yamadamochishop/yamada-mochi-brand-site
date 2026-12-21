@@ -9,7 +9,7 @@
 
 ## Deterministic current view
 
-`SEASONAL_LISTING_MONTH = 8` is a human-managed display setting. It highlights August and builds the confirmed four-item current panel. It never changes `availabilityStatus` from the calendar or from build time.
+`SEASONAL_LISTING_MONTH = 12` is a human-managed display setting (Human-confirmed 2026-12-21). It highlights December and builds the confirmed three-item current panel (飛騨リンゴのアップルパイ, 赤かぶの漬物 丸漬け, 梅漬け). The current panel shows each item's sales period, with any period note in parentheses. It never changes `availabilityStatus` from the calendar or from build time.
 
 `check:content-model` emits a non-blocking warning when this setting differs from the current month in Asia/Tokyo.
 

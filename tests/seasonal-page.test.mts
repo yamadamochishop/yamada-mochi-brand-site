@@ -73,7 +73,7 @@ test('current status labels are human-managed and unknown products receive no ba
   );
   assert.deepEqual(
     model.currentProducts.map((product) => product.currentMonthLabel),
-    ['リンゴの在庫により前後', '通年', '通年'],
+    ['9月〜5月（リンゴの在庫により前後）', '通年', '通年'],
   );
   const unknownIds = seasonalProducts
     .filter((product) => product.availabilityStatus === 'unknown')
