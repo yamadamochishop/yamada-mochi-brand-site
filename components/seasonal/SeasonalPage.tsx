@@ -154,9 +154,12 @@ function CurrentMonthPanel() {
       </h2>
       <ol className="mt-6 divide-y divide-sumi/10 border-y border-sumi/10">
         {model.currentProducts.map((product) => (
-          <li key={product.id} className="flex min-h-14 items-center justify-between gap-4 py-3">
+          <li
+            key={product.id}
+            className="flex min-h-14 flex-col items-start justify-center gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+          >
             <span className="font-serifjp tracking-[0.06em]">{product.name}</span>
-            <span className="shrink-0 text-xs text-sumi/65">{product.currentMonthLabel}</span>
+            <span className="text-xs text-sumi/65 sm:shrink-0">{product.currentMonthLabel}</span>
           </li>
         ))}
       </ol>
