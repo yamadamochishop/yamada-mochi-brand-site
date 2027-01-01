@@ -329,7 +329,7 @@ test('Seasonal list: confirmed content and conservative schema are rendered safe
   assert.doesNotMatch(html, /洋梨パイ[\s\S]{0,400}?1個 250円（税込）/u);
   const statusBadges = (label: string) =>
     (html.match(new RegExp(`data-seasonal-status="${label}"`, 'g')) ?? []).length;
-  assert.equal(statusBadges('販売中'), 3);
+  assert.equal(statusBadges('販売中'), 4);
   assert.equal(statusBadges('まもなく終了'), 0);
   assert.equal(statusBadges('販売予定'), 0);
   assert.equal(statusBadges('販売終了'), 6);
@@ -342,7 +342,7 @@ test('Seasonal list: confirmed content and conservative schema are rendered safe
   assert.equal((html.match(/data-seasonal-cta=/g) ?? []).length, 3);
 
   // シャインマスカット大福: 終了商品として残すHuman確定の事実だけ。
-  assert.match(html, /12(<!-- -->)?月のお品書き/);
+  assert.match(html, /(?<!\d)1(<!-- -->)?月のお品書き/);
   assert.doesNotMatch(html, /今、店先にあるもの|>今月<|aria-current="date"/);
   assert.match(html, /シャインマスカット大福/);
   assert.match(html, /1個 300円（税込）/);

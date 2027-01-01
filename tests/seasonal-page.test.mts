@@ -69,11 +69,11 @@ test('current status labels are human-managed and unknown products receive no ba
   const model = buildSeasonalPageModel();
   assert.deepEqual(
     model.currentProducts.map((product) => product.statusLabel),
-    ['販売中', '販売中', '販売中'],
+    ['販売中', '販売中', '販売中', '販売中'],
   );
   assert.deepEqual(
     model.currentProducts.map((product) => product.currentMonthLabel),
-    ['9月〜5月（リンゴの在庫により前後）', '通年', '通年'],
+    ['1月〜3月', '9月〜5月（リンゴの在庫により前後）', '通年', '通年'],
   );
   const unknownIds = seasonalProducts
     .filter((product) => product.availabilityStatus === 'unknown')
@@ -176,7 +176,7 @@ test('青朴葉餅 is finished for 2026 and only appears in the ended group', ()
     model.endedProducts.every((product) => product.statusLabel === '販売終了'),
     true,
   );
-  // 「今、店先にあるもの」と「12月のお品書き」は同じ currentProducts を読む。
+  // 「今、店先にあるもの」と「1月のお品書き」は同じ currentProducts を読む。
   assert.equal(
     model.currentProducts.some((product) => product.id === 'ao-hoba-mochi'),
     false,
@@ -312,7 +312,7 @@ test('seasonal month-boundary warnings remain non-blocking and are testable', ()
 
 test('the listing month agrees with every product shown as currently on the shelf', () => {
   assert.deepEqual(getSeasonalListingConsistencyErrors(), []);
-  assert.equal(SEASONAL_LISTING_MONTH, 12);
+  assert.equal(SEASONAL_LISTING_MONTH, 1);
 });
 
 test('Listing Mutation A: keeping a finished product in the current list is rejected', () => {
@@ -329,19 +329,19 @@ test('Listing Mutation B: a product outside the listing month is rejected', () =
   const mutation = cloneRecords();
   // 月を進めてリストを直し忘れる型（ここでは商品側を月から外して同じ食い違いを作る）。
   const applePie = mutation.find((product) => product.id === 'hida-apple-pie')!;
-  applePie.salesPeriod.startMonth = 1;
+  applePie.salesPeriod.startMonth = 2;
   applePie.salesPeriod.endMonth = 5;
   assert.match(
     getSeasonalListingConsistencyErrors(mutation).join('\n'),
-    /hida-apple-pie.*does not include month 12/u,
+    /hida-apple-pie.*does not include month 1$/mu,
   );
 });
 
 test('human-managed listing month has a non-blocking Asia/Tokyo staleness guard', () => {
-  assert.deepEqual(getSeasonalListingWarnings(new Date('2026-12-09T00:00:00Z')), []);
+  assert.deepEqual(getSeasonalListingWarnings(new Date('2027-01-09T00:00:00Z')), []);
   assert.match(
-    getSeasonalListingWarnings(new Date('2027-01-01T00:00:00Z')).join('\n'),
-    /listing month is 12.*Asia\/Tokyo month is 1\b/,
+    getSeasonalListingWarnings(new Date('2027-02-01T00:00:00Z')).join('\n'),
+    /listing month is 1,.*Asia\/Tokyo month is 2\b/,
   );
 });
 

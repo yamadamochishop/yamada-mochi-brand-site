@@ -43,7 +43,8 @@ export const seasonalProducts: SeasonalProductRecord[] = [
     category: 'pickles',
     seasonality: 'seasonal',
     salesPeriod: { display: '1月〜3月', startMonth: 1, endMonth: 3 },
-    availabilityStatus: 'unknown',
+    // Human確認済み（2027-01-01）: 1月の陣屋前朝市で販売中。
+    availabilityStatus: 'available',
     salesLocationIds: [JINYA_MARKET_ID],
     commerce: unavailableCommerce(),
     images: [],
@@ -91,7 +92,7 @@ export const seasonalProducts: SeasonalProductRecord[] = [
       endMonth: 5,
       note: 'リンゴの在庫により前後',
     },
-    // Human確認済み（2026-12-21）: 12月の陣屋前朝市で販売中。
+    // Human確認済み（2027-01-01）: 1月の陣屋前朝市で販売中。
     availabilityStatus: 'available',
     salesLocationIds: [JINYA_MARKET_ID],
     commerce: { status: 'preparing', offers: [] },
