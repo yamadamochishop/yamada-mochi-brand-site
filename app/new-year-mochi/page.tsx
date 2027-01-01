@@ -166,7 +166,7 @@ export default function NewYearMochiPage() {
               </ul>
               <p className="text-sm">送料別。贈りもの用はギフト箱入りで、熨斗に対応しています。</p>
               <Link className={link + ' mt-2 inline-flex min-h-11 items-center text-sm'} href="#delivery">
-                常温便・冷凍便と年末年始の発送案内を確認
+                常温便と冷凍便の選び方を確認
               </Link>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <Link className="ym-btn ym-btn-primary" href="/products#sets">
@@ -185,9 +185,8 @@ export default function NewYearMochiPage() {
             </p>
             <p className="mt-3">冷凍便で届いた食べ比べセットは、{frozenStorageNote}</p>
             <p className="my-5">
-              年末年始は通常と発送日程が異なります。年内発送分の受付締切は、年内の到着を保証するものではありません。
               <Link className={link} href="/news">
-                お知らせ一覧で該当する年の発送予定をご確認ください。
+                お知らせ一覧を見る
               </Link>
             </p>
             <WinterNotice detailHref={`/news#${winterShippingNewsId}`} />

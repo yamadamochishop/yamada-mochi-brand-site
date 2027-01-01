@@ -1,5 +1,5 @@
 .intro {
-  margin: 72px 0 0 clamp(96px, 11vw, 220px);
+  margin: 24px 0 0 clamp(96px, 11vw, 220px);
   font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   position: relative;
 }
@@ -26,7 +26,7 @@
   line-height: 1.72;
   letter-spacing: 0.19em;
 }
-.gift,
+.destination,
 .arrow {
   display: flex;
   align-items: center;
@@ -34,12 +34,16 @@
   letter-spacing: 0.15em;
   justify-content: space-between;
 }
-.gift {
-  border-bottom: 1px solid #ceb78b;
-  margin-top: clamp(24px, 6svh, 75px);
-  padding: 15px 0;
-  font-size: 1.08rem;
-  width: clamp(202px, 16vw, 270px);
+.destinations {
+  margin-top: clamp(18px, 4svh, 52px);
+  width: clamp(214px, 16vw, 270px);
+}
+.destination {
+  min-height: clamp(44px, 6.4svh, 60px);
+  border-bottom: 1px solid #ceb78ba6;
+  font-size: 1rem;
+  gap: 12px;
+  text-shadow: 0 1px 5px #191410;
 }
 .arrow {
   width: fit-content;
@@ -47,7 +51,7 @@
   margin-top: 1rem;
   min-height: 40px;
 }
-.gift::after,
+.destination::after,
 .arrow::after {
   content: '';
   display: block;
@@ -58,7 +62,7 @@
   border-width: 0 1px 1px 0;
   transition: translate 0.25s;
 }
-.gift:hover::after,
+.destination:hover::after,
 .selection a:hover .arrow::after {
   translate: 6px;
 }
@@ -144,7 +148,7 @@
 }
 @media (max-width: 767px) {
   .intro {
-    margin: 36px 0 0 7%;
+    margin: 24px 0 0 7%;
   }
   .poem {
     justify-content: flex-start;
@@ -159,9 +163,11 @@
     font-size: clamp(1.8rem, 4svh, 2.35rem);
     line-height: 1.55;
   }
-  .gift {
-    font-size: 0.95rem;
-    width: 178px;
+  .destinations {
+    width: 184px;
+  }
+  .destination {
+    font-size: 0.9rem;
   }
   .selection h2 {
     font-size: clamp(1.04rem, 4.8vw, 1.38rem);
@@ -184,7 +190,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .thumbnail img,
-  .gift::after,
+  .destination::after,
   .arrow::after {
     transition: none;
   }

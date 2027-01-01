@@ -580,6 +580,40 @@ test('Home: recipe guides, shipping copy, and metadata are rendered', async (con
   assert.equal((visible.match(/<figcaption[^>]*>盛り付けイメージ<\/figcaption>/g) ?? []).length, 2);
 });
 
+test('Home and recipe readers can reach mail order and the morning market directly', async (context) => {
+  if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
+  const read = async (path: string) => {
+    const response = await fetch(localOrigin + path, { headers: productionHeaders() });
+    assert.equal(response.status, 200, path);
+    return withoutScripts(await response.text());
+  };
+  const hero = (await read('/')).match(
+    /<nav[^>]*aria-label="切り餅の通販と朝市"[^>]*>(.*?)<\/nav>/s,
+  )?.[1];
+  assert.ok(hero);
+  for (const path of ['/products', '/gift', '/market']) {
+    assert.ok(hero.includes('href="' + path + '"'), path);
+  }
+  for (const [slug, target] of [
+    ['mochi-yakikata', '/products#singles'],
+    ['isobeyaki', '/products/plain'],
+  ]) {
+    const html = await read('/recipes/' + slug);
+    const guide = html.match(/<aside aria-labelledby="recipe-shopping".*?<\/aside>/s)?.[0];
+    assert.ok(guide, slug);
+    assert.ok(html.includes('id="recipe-steps"'));
+    assert.ok(html.indexOf(guide) > html.indexOf('id="recipe-steps"'));
+    assert.match(guide, /data-purchase-area/);
+    assert.ok(guide.includes('href="' + target + '"'), target);
+    assert.ok(guide.includes('href="/market"'));
+    const [path, id] = target.split('#');
+    const page = await read(path);
+    if (id) assert.ok(page.includes('id="' + id + '"'));
+  }
+  assert.doesNotMatch(await read('/recipes/mochi-pizza'), /id="recipe-shopping"/);
+  assert.match(await read('/market'), /google.com\/maps/);
+});
+
 test('Shipping: FAQ and product pages use the 800g-equivalent Nekopos rule', async (context) => {
   if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
 
@@ -614,8 +648,8 @@ test('StickyPurchaseBar: every purchase area stays observable on the pages it gu
   // このマーカーが落ちると、クライアント遷移後にバーが購入エリアへ重なる。
   const expectedAreas = new Map([
     ['/recipes', 2], // ページ末尾のCta + footer
-    ['/recipes/isobeyaki', 2], // RecipeProductCta + footer
-    ['/recipes/mochi-yakikata', 2], // 全商品向けCta + footer
+    ['/recipes/isobeyaki', 3], // RecipeShoppingGuide + RecipeProductCta + footer
+    ['/recipes/mochi-yakikata', 3], // RecipeShoppingGuide + 全商品向けCta + footer
     ['/products/kombu', 3], // 冒頭の購入情報 + 商品末尾のCta + footer
     ['/gift', 2],
     ['/seasonal', 1], // footerのみ
@@ -1176,6 +1210,50 @@ test('Renewal: still hero and a clear distinction between sweets and mochi order
   assert.equal((sweets.match(/<h1\b/g) ?? []).length, 1);
 });
 
+test('News: evergreen search and social metadata for browsers and crawlers', async (context) => {
+  if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
+  const title = '切り餅・ギフト・季節の商品のお知らせ｜山田もち店';
+  const description =
+    '飛騨高山の山田もち店から、切り餅セットやギフトセット、季節の商品の販売に関するお知らせをお届けします。';
+
+  // ブラウザ向けのメタデータは本文側に届く場合がある。期間中の発送記事自体は検査から除く。
+  for (const userAgent of ['Mozilla/5.0 Chrome/133.0.0.0 Safari/537.36', 'Twitterbot/1.0']) {
+    const response = await fetch(localOrigin + '/news', {
+      headers: { ...productionHeaders(), 'user-agent': userAgent },
+    });
+    assert.equal(response.status, 200);
+    const html = withoutScripts(await response.text());
+    const head = html.match(/<head\b[^>]*>(.*?)<\/head>/s)?.[1];
+    assert.ok(head);
+    for (const scope of userAgent.startsWith('Twitterbot') ? [html, head] : [html]) {
+      const tags = scope.match(/<meta\b[^>]*>/g) ?? [];
+      const content = (attr: string) =>
+        tags
+          .filter((tag) => tag.includes(attr))
+          .map((tag) => tag.match(/\bcontent="([^"]*)"/)?.[1]);
+      const actual = {
+        titles: [...scope.matchAll(/<title>([^<]*)<\/title>/g)].map((match) => match[1]),
+        descriptions: content('name="description"'),
+        canonical: canonicalFrom(scope),
+        ogTitles: content('property="og:title"'),
+        ogDescriptions: content('property="og:description"'),
+      };
+      assert.deepEqual(
+        actual,
+        {
+          titles: [title],
+          descriptions: [description],
+          canonical: productionOrigin + '/news',
+          ogTitles: [title],
+          ogDescriptions: [description],
+        },
+        userAgent,
+      );
+      assert.doesNotMatch(JSON.stringify(actual), /発送|年末年始|年内/);
+    }
+  }
+});
+
 test('New Year: the initial HTML connects seasonal search, quantity examples, gifts and shipping', async (context) => {
   if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
   const { winterShippingNewsId } = await import('../lib/home-news.ts');
@@ -1196,8 +1274,14 @@ test('New Year: the initial HTML connects seasonal search, quantity examples, gi
   assert.match(visible, /冷凍便で届いた食べ比べセットは、真空パック/);
   assert.ok(!visible.includes('href="/news#' + winterShippingNewsId + '"'));
   const newsBody = withoutScripts(await htmlAt('/news'));
-  assert.ok(newsBody.includes('id="' + winterShippingNewsId + '"'));
-  assert.ok(newsBody.includes('年内発送分のご注文受付'));
+  const { isCampaignActive } = await import('../lib/campaign.ts');
+  const { winterCampaign } = await import('../data/winter-campaign.ts');
+  const active = isCampaignActive(winterCampaign, new Date());
+  assert.equal(newsBody.includes('id="' + winterShippingNewsId + '"'), active);
+  assert.equal(newsBody.includes('年内発送分のご注文受付'), active);
+  assert.match(newsBody, /id="2026-frozen-gift-sales"/);
+  assert.match(visible, /<a\b[^>]*href="\/news"[^>]*>お知らせ一覧を見る<\/a>/);
+  assert.doesNotMatch(visible, /年末年始|年内発送/);
   for (const s of setLineup) {
     assert.ok(visible.includes(s.homePrice));
     assert.ok(visible.includes(s.gift.price));
