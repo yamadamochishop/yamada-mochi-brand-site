@@ -103,7 +103,13 @@ test('availability only marks the human-confirmed groups available', () => {
   const availableSeasonalIds = seasonalProducts
     .filter((product) => product.availabilityStatus === 'available')
     .map((product) => product.id);
-  assert.deepEqual(availableSeasonalIds, ['umezuke', 'akakabu-maruzuke', 'hida-apple-pie']);
+  // 2027-01-01 Human確認: 1月の店先に並ぶ4品。
+  assert.deepEqual(availableSeasonalIds, [
+    'umezuke',
+    'akakabu-maruzuke',
+    'takuan',
+    'hida-apple-pie',
+  ]);
   // 2026-12-21 Human確認: 12月の店先にない長漬け・小茄子は2026年の販売を終えている。
   for (const id of ['akakabu-nagazuke', 'konasu-pickles']) {
     const record = seasonalProducts.find((product) => product.id === id)!;

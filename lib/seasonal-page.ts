@@ -9,11 +9,16 @@ import {
 } from './content-model/seasonal-calendar.ts';
 import type { SeasonalProductRecord } from '../types/content-model.ts';
 
-export const SEASONAL_LISTING_MONTH = 12;
+export const SEASONAL_LISTING_MONTH = 1;
 
 /** 「今、店先にあるもの」に出す商品はHuman管理。販売が終わった商品はここから外す。 */
-// Human確認済み（2026-12-21）: 12月の陣屋前朝市に並んでいる品。
-export const currentSeasonalProductIds = ['hida-apple-pie', 'akakabu-maruzuke', 'umezuke'] as const;
+// Human確認済み（2027-01-01）: 1月の陣屋前朝市に並んでいる品。
+export const currentSeasonalProductIds = [
+  'takuan',
+  'hida-apple-pie',
+  'akakabu-maruzuke',
+  'umezuke',
+] as const;
 
 const categoryLabels: Record<SeasonalProductRecord['category'], string> = {
   mochi: 'お餅',
