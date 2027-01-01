@@ -37,7 +37,12 @@ export function trackSalesChannelClick(
 }
 
 export type TopPageEvent =
-  'hero_gift_click' | 'top_cta_click' | 'hero_cta_click' | 'gift_cta_click';
+  | 'hero_products_click'
+  | 'hero_gift_click'
+  | 'hero_market_click'
+  | 'top_cta_click'
+  | 'hero_cta_click'
+  | 'gift_cta_click';
 
 // ---------------------------------------------------------------------------
 // レシピ導線の計測（YM-009）
@@ -55,6 +60,7 @@ export type RecipeProductClickPlacement =
   | 'recipe_hub_product_group' // 一覧ページ「お餅から探す」の商品名
   | 'recipe_variation' // 詳細ページ「ほかのお餅で楽しむ」アレンジの商品リンク
   | 'recipe_arrangement' // 調味料アレンジの相性のよいお餅
+  | 'recipe_shopping_guide'
   | 'recipe_brand_note';
 
 export function trackRecipeSectionNav(recipeSlug: string, sectionId: string) {
@@ -66,9 +72,15 @@ export function trackRecipeSectionNav(recipeSlug: string, sectionId: string) {
 }
 
 export type RecipeInternalLinkType =
-  'technique_guide' | 'related_recipe' | 'brand_story' | 'products_list';
+  'technique_guide' | 'related_recipe' | 'brand_story' | 'products_list' | 'market';
 export type RecipeInternalPlacement =
-  'method_guide' | 'steps_footer' | 'faq' | 'related_recipes' | 'brand_note' | 'arrangement';
+  | 'method_guide'
+  | 'steps_footer'
+  | 'faq'
+  | 'related_recipes'
+  | 'brand_note'
+  | 'arrangement'
+  | 'shopping_guide';
 
 export function trackRecipeInternalClick({
   recipeSlug,

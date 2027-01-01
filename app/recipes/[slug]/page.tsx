@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { RecipeCard } from '@/components/recipe/RecipeCard';
 import { RecipeProductCta } from '@/components/recipe/RecipeProductCta';
 import { RecipeProductLink } from '@/components/recipe/RecipeProductLink';
+import { RecipeShoppingGuide } from '@/components/recipe/RecipeShoppingGuide';
 import { RecipeSectionNavLink } from '@/components/recipe/RecipeSectionNavLink';
 import { TrackedRecipeLink } from '@/components/recipe/TrackedRecipeLink';
 import { RecipeViewTracker } from '@/components/recipe/RecipeViewTracker';
@@ -396,6 +397,8 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
               </ul>
             </section>
           ) : null}
+
+          <RecipeShoppingGuide recipeSlug={recipe.slug} products={recipeProducts} />
 
           {recipe.faqs?.length ? (
             <section id="faq" className="mt-14 scroll-mt-28 md:mt-20">

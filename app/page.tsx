@@ -49,9 +49,21 @@ export default function HomePage() {
               大切な人へ。<span className="sr-only">山田もち店の切り餅</span>
             </h1>
           </div>
-          <TrackedLink href="/gift" event="hero_gift_click" className={styles.gift}>
-            贈り物を選ぶ
-          </TrackedLink>
+          <nav className={styles.destinations} aria-label="切り餅の通販と朝市">
+            <TrackedLink
+              href="/products"
+              event="hero_products_click"
+              className={styles.destination}
+            >
+              お餅を取り寄せる
+            </TrackedLink>
+            <TrackedLink href="/gift" event="hero_gift_click" className={styles.destination}>
+              贈り物を選ぶ
+            </TrackedLink>
+            <TrackedLink href="/market" event="hero_market_click" className={styles.destination}>
+              陣屋前朝市へ行く
+            </TrackedLink>
+          </nav>
         </div>
       </ScrollHero>
       <section id="selection" aria-label="お餅とお菓子" className={styles.selection}>
@@ -110,15 +122,6 @@ export default function HomePage() {
               className="inline-flex min-h-11 items-center text-sm text-green underline underline-offset-8 transition-colors hover:text-sumi focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sumi"
             >
               お知らせ一覧を見る →
-            </Link>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-x-6 text-sm leading-7 text-green">
-            <Link
-              href="/new-year-mochi"
-              prefetch={false}
-              className="inline-flex min-h-11 items-center underline underline-offset-8"
-            >
-              お正月の切り餅の選び方と枚数の目安
             </Link>
           </div>
           <WinterNotice
@@ -242,6 +245,15 @@ export default function HomePage() {
             </Link>
           </div>
           <RecipeGuideLinks guides={recipeGuides} />
+          <div className="mt-4 flex flex-wrap gap-x-6 text-sm leading-7 text-green">
+            <Link
+              href="/new-year-mochi"
+              prefetch={false}
+              className="inline-flex min-h-11 items-center underline underline-offset-8"
+            >
+              お正月の切り餅の選び方と枚数の目安
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -267,7 +279,7 @@ export default function HomePage() {
               旅の朝に交わす言葉や、手から手へ渡す時間。山田もち店の原点は、陣屋前朝市にあります。
             </p>
             <Link href="/market" className="ym-btn ym-btn-on-dark mt-8">
-              朝市について見る
+              営業時間と地図を見る
             </Link>
           </div>
         </div>
