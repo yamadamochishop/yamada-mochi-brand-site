@@ -1176,6 +1176,50 @@ test('Renewal: still hero and a clear distinction between sweets and mochi order
   assert.equal((sweets.match(/<h1\b/g) ?? []).length, 1);
 });
 
+test('News: evergreen search and social metadata for browsers and crawlers', async (context) => {
+  if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
+  const title = '切り餅・ギフト・季節の商品のお知らせ｜山田もち店';
+  const description =
+    '飛騨高山の山田もち店から、切り餅セットやギフトセット、季節の商品の販売に関するお知らせをお届けします。';
+
+  // ブラウザ向けのメタデータは本文側に届く場合がある。期間中の発送記事自体は検査から除く。
+  for (const userAgent of ['Mozilla/5.0 Chrome/133.0.0.0 Safari/537.36', 'Twitterbot/1.0']) {
+    const response = await fetch(localOrigin + '/news', {
+      headers: { ...productionHeaders(), 'user-agent': userAgent },
+    });
+    assert.equal(response.status, 200);
+    const html = withoutScripts(await response.text());
+    const head = html.match(/<head\b[^>]*>(.*?)<\/head>/s)?.[1];
+    assert.ok(head);
+    for (const scope of userAgent.startsWith('Twitterbot') ? [html, head] : [html]) {
+      const tags = scope.match(/<meta\b[^>]*>/g) ?? [];
+      const content = (attr: string) =>
+        tags
+          .filter((tag) => tag.includes(attr))
+          .map((tag) => tag.match(/\bcontent="([^"]*)"/)?.[1]);
+      const actual = {
+        titles: [...scope.matchAll(/<title>([^<]*)<\/title>/g)].map((match) => match[1]),
+        descriptions: content('name="description"'),
+        canonical: canonicalFrom(scope),
+        ogTitles: content('property="og:title"'),
+        ogDescriptions: content('property="og:description"'),
+      };
+      assert.deepEqual(
+        actual,
+        {
+          titles: [title],
+          descriptions: [description],
+          canonical: productionOrigin + '/news',
+          ogTitles: [title],
+          ogDescriptions: [description],
+        },
+        userAgent,
+      );
+      assert.doesNotMatch(JSON.stringify(actual), /発送|年末年始|年内/);
+    }
+  }
+});
+
 test('New Year: the initial HTML connects seasonal search, quantity examples, gifts and shipping', async (context) => {
   if (!localOrigin) return context.skip('HTTP checks are disabled for the mutation unit run');
   const { winterShippingNewsId } = await import('../lib/home-news.ts');
@@ -1196,8 +1240,14 @@ test('New Year: the initial HTML connects seasonal search, quantity examples, gi
   assert.match(visible, /冷凍便で届いた食べ比べセットは、真空パック/);
   assert.ok(!visible.includes('href="/news#' + winterShippingNewsId + '"'));
   const newsBody = withoutScripts(await htmlAt('/news'));
-  assert.ok(newsBody.includes('id="' + winterShippingNewsId + '"'));
-  assert.ok(newsBody.includes('年内発送分のご注文受付'));
+  const { isCampaignActive } = await import('../lib/campaign.ts');
+  const { winterCampaign } = await import('../data/winter-campaign.ts');
+  const active = isCampaignActive(winterCampaign, new Date());
+  assert.equal(newsBody.includes('id="' + winterShippingNewsId + '"'), active);
+  assert.equal(newsBody.includes('年内発送分のご注文受付'), active);
+  assert.match(newsBody, /id="2026-frozen-gift-sales"/);
+  assert.match(visible, /<a\b[^>]*href="\/news"[^>]*>お知らせ一覧を見る<\/a>/);
+  assert.doesNotMatch(visible, /年末年始|年内発送/);
   for (const s of setLineup) {
     assert.ok(visible.includes(s.homePrice));
     assert.ok(visible.includes(s.gift.price));

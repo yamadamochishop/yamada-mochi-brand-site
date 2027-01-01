@@ -1,22 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { winterCampaign } from '@/data/winter-campaign';
 import { isCampaignActive, nextBoundary, winterNoticeRows } from '@/lib/campaign';
 
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 
-export function WinterNotice({
-  headingLevel = 3,
-  detailHref,
-  spacingClassName,
-}: {
-  headingLevel?: 2 | 3;
-  detailHref?: string;
-  spacingClassName?: string;
-}) {
-  const Heading = headingLevel === 2 ? 'h2' : 'h3';
+function useCampaignTime() {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -46,6 +37,27 @@ export function WinterNotice({
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
+
+  return now;
+}
+
+// 掲載中の記事をサーバーから受け取り、開いたまま期限を迎えたタブでも案内枠と同時に隠す。
+export function WinterNewsArticle({ children }: { children: ReactNode }) {
+  const now = useCampaignTime();
+  return now === null || isCampaignActive(winterCampaign, now) ? children : null;
+}
+
+export function WinterNotice({
+  headingLevel = 3,
+  detailHref,
+  spacingClassName,
+}: {
+  headingLevel?: 2 | 3;
+  detailHref?: string;
+  spacingClassName?: string;
+}) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
+  const now = useCampaignTime();
 
   if (now === null || !isCampaignActive(winterCampaign, now)) {
     return null;
