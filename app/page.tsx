@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { ScrollHero } from '@/components/ScrollHero';
 import { honokaName, honokaNotice } from '@/data/honoka';
 import styles from './home.module.css';

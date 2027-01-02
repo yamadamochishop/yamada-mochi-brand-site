@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import type { Product } from '@/data/catalog';
 import { site } from '@/data/site';
 import { RecipeProductLink } from '@/components/recipe/RecipeProductLink';

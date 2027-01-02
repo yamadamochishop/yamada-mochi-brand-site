@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { ArrowDown, ArrowRight, ArrowUpRight, ShoppingBag, Wheat } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { TrackedBaseLink } from '@/components/TrackedBaseLink';

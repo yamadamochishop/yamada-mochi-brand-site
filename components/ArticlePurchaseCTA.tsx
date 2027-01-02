@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { sixFlavorGift } from '@/data/catalog';
 import { TrackedBaseLink } from '@/components/TrackedBaseLink';
 

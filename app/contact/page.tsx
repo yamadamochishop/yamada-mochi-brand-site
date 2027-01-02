@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { SectionHeading } from '@/components/SectionHeading';
 import { site } from '@/data/site';
 import { pageOpenGraph } from '@/lib/seo';

@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { trackTrackedLinkClick, type TopPageEvent } from '@/lib/analytics';
 import type { BaseClickItem } from '@/lib/base-click-items';
 

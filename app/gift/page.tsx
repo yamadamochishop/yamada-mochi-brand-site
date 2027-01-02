@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { HonokaInvitation } from '@/components/HonokaInvitation';
 import { Cta } from '@/components/Cta';
 import { JsonLd } from '@/components/JsonLd';

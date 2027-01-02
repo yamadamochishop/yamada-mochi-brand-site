@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { site } from '@/data/site';
 import { honokaName } from '@/data/honoka';
 import { TrackedBaseLink } from '@/components/TrackedBaseLink';

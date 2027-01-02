@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import Image from 'next/image';
 import { trackBaseClick } from '@/lib/analytics';
 import { honokaName } from '@/data/honoka';
