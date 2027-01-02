@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import type { ReactNode } from 'react';
 import { difficultyLabels, type RecipeListItem } from '@/lib/recipe-page';
 import { TrackedRecipeLink, type RecipeLinkTracking } from './TrackedRecipeLink';

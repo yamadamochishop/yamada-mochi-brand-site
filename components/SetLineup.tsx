@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { TrackedBaseLink } from '@/components/TrackedBaseLink';
 import { fixedSetVariants, setLineup, products } from '@/data/catalog';
 

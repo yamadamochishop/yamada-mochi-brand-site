@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { WinterNotice } from '@/components/WinterNotice';
 import {
   frozenDispatchNote,

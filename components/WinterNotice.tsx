@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { winterCampaign } from '@/data/winter-campaign';
 import { isCampaignActive, nextBoundary, winterNoticeRows } from '@/lib/campaign';
 

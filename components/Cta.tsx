@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { OnlineShopLinks } from '@/components/OnlineShopLinks';
 
 export function Cta({

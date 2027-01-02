@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { catalogSets, fixedSetVariants, frozenDispatchNote, setLineup } from '@/data/catalog';
 
 export function SetDeliveryCompare() {

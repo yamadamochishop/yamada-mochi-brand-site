@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { JsonLd } from '@/components/JsonLd';
 import { WinterNotice } from '@/components/WinterNotice';
 import { frozenStorageNote, setLineup, slicesPerBag, products } from '@/data/catalog';
